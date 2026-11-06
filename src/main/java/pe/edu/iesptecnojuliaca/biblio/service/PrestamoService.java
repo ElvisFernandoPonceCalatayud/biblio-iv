@@ -76,4 +76,4 @@ public class PrestamoService {
         Estudiante estudiante = estudianteOpt.get();
         return puedePrestar(stock, estudiante.isActivo(), prestamosActivos);
     }
-}
+}*/
