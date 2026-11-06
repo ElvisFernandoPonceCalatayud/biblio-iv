@@ -2,6 +2,25 @@ package pe.edu.iesptecnojuliaca.biblio.controller;
 
 import pe.edu.iesptecnojuliaca.biblio.model.Estudiante;
 import pe.edu.iesptecnojuliaca.biblio.model.Libro;
+import pe.edu.iesptecnojuliaca.biblio.service.LibroService;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import java.util.List;
+
+@RestController
+public class HolaController {
+
+    private final LibroService libroService;
+
+    public HolaController(LibroService libroService) {
+        this.libroService = libroService;
+    }
+/*import pe.edu.iesptecnojuliaca.biblio.model.Estudiante;
+import pe.edu.iesptecnojuliaca.biblio.model.Libro;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
