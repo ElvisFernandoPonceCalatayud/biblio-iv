@@ -1,0 +1,74 @@
+{
+  "id": "5f0c7a9e-2b1d-4a8f-9e6c-biblio-iv-tema06",
+  "version": "2.0",
+  "name": "biblio-iv - Tema 06 Selenium IDE",
+  "url": "http://localhost:8080/",
+  "tests": [
+    {
+      "id": "t06-panel-silabo",
+      "name": "Panel del silabo - abrir y verificar sesiones",
+      "commands": [
+        {
+          "id": "cmd-01",
+          "command": "open",
+          "target": "/",
+          "value": ""
+        },
+        {
+          "id": "cmd-02",
+          "command": "waitForElementPresent",
+          "target": "css=#sesiones",
+          "value": "10000"
+        },
+        {
+          "id": "cmd-03",
+          "command": "assertText",
+          "target": "css=#titulo-sesiones",
+          "value": "Ruta de aprendizaje"
+        },
+        {
+          "id": "cmd-04",
+          "command": "assertElementPresent",
+          "target": "css=#grid-sesiones .tarjeta",
+          "value": ""
+        },
+        {
+          "id": "cmd-05",
+          "command": "assertText",
+          "target": "css=#metrica-leidas",
+          "value": "0/16"
+        },
+        {
+          "id": "cmd-06",
+          "command": "click",
+          "target": "css=#grid-sesiones .tarjeta",
+          "value": ""
+        },
+        {
+          "id": "cmd-07",
+          "command": "waitForElementVisible",
+          "target": "css=#modal.abierto",
+          "value": "5000"
+        },
+        {
+          "id": "cmd-08",
+          "command": "assertText",
+          "target": "css=#modal-titulo",
+          "value": "Sesion 01 · Fundamentos de QA/QC"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "suite-biblio-iv",
+      "name": "BiblioTech - Suite funcional",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": ["t06-panel-silabo"]
+    }
+  ],
+  "urls": ["http://localhost:8080/"],
+  "plugins": []
+}
