@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario de practica - Tema 09</title>
+</head>
+<body>
+  <h1>Registro de prestamo</h1>
+  <form id="formulario-prestamo">
+    <label for="nombre">Nombre del estudiante</label>
+    <input id="nombre" name="nombre" type="text" placeholder="Ej. Ana Torres">
+
+    <label for="libro">Libro</label>
+    <select id="libro" name="libro">
+      <option value="">Seleccione un libro</option>
+      <option value="java">Java desde cero</option>
+      <option value="spring">Spring Boot basico</option>
+      <option value="testing">Testing de Software</option>
+    </select>
+
+    <label><input type="radio" name="turno" value="manana"> Manana</label>
+    <label><input type="radio" name="turno" value="tarde"> Tarde</label>
+    <label><input type="checkbox" id="acepto" name="acepto"> Acepto las condiciones</label>
+
+    <button id="btn-registrar" type="submit">Registrar prestamo</button>
+  </form>
+  <p id="resultado" role="status"></p>
+  <script>
+    document.getElementById("formulario-prestamo").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value;
+      const libro = document.getElementById("libro").value;
+      document.getElementById("resultado").textContent = nombre && libro
+        ? "Prestamo registrado para " + nombre + " (" + libro + ")"
+        : "Complete los datos requeridos";
+    });
+  </script>
+</body>
+</html>
