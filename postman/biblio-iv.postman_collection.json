@@ -1,0 +1,132 @@
+{
+  "info": {
+    "name": "biblio-iv - API Biblioteca",
+    "_postman_id": "biblio-iv-tema-04",
+    "description": "Coleccion de pruebas de integracion para la API de BiblioTech.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Biblioteca",
+      "item": [
+        {
+          "name": "01 - Listar libros",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Lista con tres libros', function () {",
+                  "    const libros = pm.response.json();",
+                  "    pm.expect(libros).to.be.an('array').with.lengthOf(3);",
+                  "    pm.expect(libros[0]).to.have.property('titulo');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/libros",
+              "host": ["{{baseUrl}}"],
+              "path": ["libros"]
+            }
+          }
+        },
+        {
+          "name": "02 - Obtener libro por ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Titulo del libro', function () {",
+                  "    const libro = pm.response.json();",
+                  "    pm.expect(libro.titulo).to.eql('Spring Boot basico');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/libros/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["libros", "2"]
+            }
+          }
+        },
+        {
+          "name": "03 - Evaluar prestamo autorizado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Mensaje de autorizacion', function () {",
+                  "    pm.expect(pm.response.text()).to.include('AUTORIZADO');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/prestamos/evaluar?idEstudiante=1&stock=1&prestamosActivos=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "prestamos", "evaluar"],
+              "query": [
+                { "key": "idEstudiante", "value": "1" },
+                { "key": "stock", "value": "1" },
+                { "key": "prestamosActivos", "value": "0" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 - Evaluar prestamo denegado por stock",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Estado HTTP 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Mensaje de denegacion', function () {",
+                  "    pm.expect(pm.response.text()).to.include('DENEGADO');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/prestamos/evaluar?idEstudiante=1&stock=0&prestamosActivos=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "prestamos", "evaluar"],
+              "query": [
+                { "key": "idEstudiante", "value": "1" },
+                { "key": "stock", "value": "0" },
+                { "key": "prestamosActivos", "value": "0" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
