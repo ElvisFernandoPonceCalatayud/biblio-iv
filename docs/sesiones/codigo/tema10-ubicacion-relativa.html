@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Localizadores relativos - Tema 10</title>
+</head>
+<body>
+  <h1>Ficha de estudiante</h1>
+  <div id="ficha" style="display:grid;grid-template-columns:150px 200px;gap:10px;padding:20px">
+    <label for="codigo">Codigo</label>
+    <input id="codigo" name="codigo" type="text">
+
+    <label for="apellidos">Apellidos</label>
+    <input id="apellidos" name="apellidos" type="text">
+
+    <span id="ayuda-carrera">Seleccione su carrera</span>
+    <select id="carrera" name="carrera">
+      <option value="">Seleccione</option>
+      <option value="dsi">Desarrollo de Sistemas de Informacion</option>
+      <option value="cont">Contabilidad</option>
+      <option value="enfer">Enfermeria</option>
+    </select>
+
+    <span id="estado">Activo</span>
+    <button id="guardar" type="button">Guardar estudiante</button>
+  </div>
+  <button id="cancelar" type="button">Cancelar</button>
+</body>
+</html>
