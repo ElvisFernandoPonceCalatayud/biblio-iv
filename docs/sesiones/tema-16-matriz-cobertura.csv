@@ -1,0 +1,17 @@
+Sesion,Rama,Tema,Artefacto principal,Tipo,Herramienta
+01,tema-01-fundamentos-qa-qc-testing,Fundamentos QA/QC,docs/sesiones/tema-01-fundamentos-qa-qc-testing.md,Documentacion y casos,QA/QC
+02,tema-02-diseno-pruebas-unitarias-caja-blanca,Camino basico y caja blanca,src/test/java/pe/edu/iesptecnojuliaca/biblio/CaminoBasicoPrestamoTest.java,Prueba unitaria,JUnit 5
+03,tema-03-desarrollo-pruebas-unitarias-junit,JUnit y AAA,src/test/java/pe/edu/iesptecnojuliaca/biblio/JunitArrangeActAssertTest.java,Prueba unitaria,JUnit 5
+04,tema-04-diseno-pruebas-integracion-postman,Postman API,postman/biblio-iv.postman_collection.json,Coleccion API,Postman
+05,tema-05-automatizacion-integracion-newman,Newman,scripts/ejecutar-newman.ps1,Script de ejecucion,Newman
+06,tema-06-automatizacion-funcionales-selenium-ide,Selenium IDE,selenium/tema-06-biblio.side,Prueba funcional grabada,Selenium IDE
+07,tema-07-pruebas-funcionales-selenium-webdriver,WebDriver Cross Browser,src/test/resources/selenium/cross-browser.properties,Configuracion,Selenium WebDriver
+08,tema-08-manejo-elementos-selenium-webdriver,Localizadores tradicionales,docs/sesiones/codigo/Tema08LocalizadoresTradicionalesTest.java,Codigo de prueba,Selenium WebDriver
+09,tema-09-interacciones-elementos-web,Interacciones DOM,docs/sesiones/codigo/Tema09InteraccionesWebTest.java,Codigo de prueba y fixture,Selenium WebDriver
+10,tema-10-localizadores-avanzados-selenium,Localizadores relativos y Select,docs/sesiones/codigo/Tema10LocalizadoresRelativosTest.java,Codigo de prueba y fixture,Selenium WebDriver
+11,tema-11-sincronizacion-esperas-selenium,Esperas,docs/sesiones/codigo/Tema11EsperasSeleniumTest.java,Codigo de prueba,Selenium WebDriver
+12,tema-12-manejo-excepciones-selenium,Excepciones,docs/sesiones/codigo/Tema12ExcepcionesSeleniumTest.java,Codigo de prueba,Selenium WebDriver
+13,tema-13-patrones-diseno-pom,Page Object Model,docs/sesiones/codigo/pom/PanelSesionesPage.java,Codigo POM,Selenium WebDriver
+14,tema-14-ciclo-vida-pruebas-testng,TestNG y DataProvider,docs/sesiones/codigo/Tema14CicloVidaTestNGTest.java,Codigo de prueba,TestNG
+15,tema-15-pruebas-automatizadas-base-datos,Base de datos H2,src/test/java/pe/edu/iesptecnojuliaca/biblio/Tema15BaseDatosH2Test.java,Prueba de integracion,JUnit + H2
+16,tema-16-proyecto-final-biblio-iv,Proyecto final,scripts/ejecutar-suite-final.ps1,Suite integrada,Maven + Newman + Selenium
