@@ -16,20 +16,21 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Locale;
-import java.util.Set;
 
 @Service
 public class CotizacionService {
     private static final BigDecimal IGV_RATE = new BigDecimal("0.18");
-    private static final Set<String> FORMAS_PAGO = Set.of("CONTADO", "FINANCIAMIENTO");
 
     private final CotizacionRepository cotizacionRepository;
     private final MotoRepository motoRepository;
+    private final ValidacionClienteService validacionClienteService;
 
-    public CotizacionService(CotizacionRepository cotizacionRepository, MotoRepository motoRepository) {
+    public CotizacionService(CotizacionRepository cotizacionRepository,
+                             MotoRepository motoRepository,
+                             ValidacionClienteService validacionClienteService) {
         this.cotizacionRepository = cotizacionRepository;
         this.motoRepository = motoRepository;
+        this.validacionClienteService = validacionClienteService;
     }
 
     public List<Cotizacion> listar() {
@@ -46,13 +47,13 @@ public class CotizacionService {
         validarRequest(req);
 
         Cotizacion cot = new Cotizacion();
-        cot.setTipoDocumento(req.getTipoDocumento().trim().toUpperCase(Locale.ROOT));
+        cot.setTipoDocumento(req.getTipoDocumento().trim().toUpperCase());
         cot.setNumeroDocumento(req.getNumeroDocumento().trim());
         cot.setNombreCliente(req.getNombreCliente().trim());
         cot.setTelefono(req.getTelefono().trim());
         cot.setCorreo(req.getCorreo().trim());
         cot.setDistrito(req.getDistrito().trim());
-        cot.setFormaPago(normalizarFormaPago(req.getFormaPago()));
+        cot.setFormaPago(validacionClienteService.normalizarFormaPago(req.getFormaPago()));
         cot.setFecha(LocalDateTime.now());
 
         BigDecimal subtotal = BigDecimal.ZERO;
@@ -78,8 +79,8 @@ public class CotizacionService {
             subtotal = subtotal.add(detSubtotal);
         }
 
-        BigDecimal igv = subtotal.multiply(IGV_RATE).setScale(2, RoundingMode.HALF_UP);
-        BigDecimal total = subtotal.add(igv).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal igv = calcularIgv(subtotal);
+        BigDecimal total = calcularTotal(subtotal, igv);
         cot.setSubtotal(subtotal.setScale(2, RoundingMode.HALF_UP));
         cot.setIgv(igv);
         cot.setTotal(total);
@@ -101,21 +102,25 @@ public class CotizacionService {
         cotizacionRepository.delete(c);
     }
 
-    private void validarRequest(CotizacionRequest req) {
-        String tipo = req.getTipoDocumento() == null ? "" : req.getTipoDocumento().trim().toUpperCase(Locale.ROOT);
-        String num = req.getNumeroDocumento() == null ? "" : req.getNumeroDocumento().trim();
-        if ("DNI".equals(tipo)) {
-            if (!num.matches("\\d{8}")) throw new BadRequestException("El DNI debe tener 8 dígitos");
-        } else if ("RUC".equals(tipo)) {
-            if (!num.matches("\\d{11}")) throw new BadRequestException("El RUC debe tener 11 dígitos");
-        } else {
-            throw new BadRequestException("El tipo de documento debe ser DNI o RUC");
-        }
-        if (req.getTelefono() == null || !req.getTelefono().matches("\\d{9}")) {
-            throw new BadRequestException("El teléfono debe tener 9 dígitos");
-        }
-        String fp = normalizarFormaPago(req.getFormaPago());
-        if (!FORMAS_PAGO.contains(fp)) throw new BadRequestException("Forma de pago inválida");
+    public BigDecimal calcularIgv(BigDecimal subtotal) {
+        BigDecimal base = subtotal == null ? BigDecimal.ZERO : subtotal;
+        return base.multiply(IGV_RATE).setScale(2, RoundingMode.HALF_UP);
+    }
+
+    public BigDecimal calcularTotal(BigDecimal subtotal, BigDecimal igv) {
+        BigDecimal base = subtotal == null ? BigDecimal.ZERO : subtotal;
+        BigDecimal impuesto = igv == null ? BigDecimal.ZERO : igv;
+        return base.add(impuesto).setScale(2, RoundingMode.HALF_UP);
+    }
+
+    public void validarRequest(CotizacionRequest req) {
+        if (req == null) throw new BadRequestException("La solicitud de cotización es obligatoria");
+        validacionClienteService.validarTipoDocumento(req.getTipoDocumento());
+        validacionClienteService.validarNumeroDocumento(req.getTipoDocumento(), req.getNumeroDocumento());
+        validacionClienteService.validarTelefono(req.getTelefono());
+        validacionClienteService.validarCorreo(req.getCorreo());
+        validacionClienteService.validarFormaPago(req.getFormaPago());
+        validacionClienteService.validarAceptaTerminos(req.getAceptaTerminos());
         if (req.getDetalles() == null || req.getDetalles().isEmpty()) {
             throw new BadRequestException("La cotización debe tener al menos un detalle");
         }
@@ -123,13 +128,5 @@ public class CotizacionService {
             if (d.getMotoId() == null) throw new BadRequestException("Cada detalle debe indicar la motocicleta");
             if (d.getCantidad() == null || d.getCantidad() < 1) throw new BadRequestException("La cantidad debe ser al menos 1");
         }
-    }
-
-    private String normalizarFormaPago(String fp) {
-        if (fp == null) return "";
-        String v = fp.trim().toUpperCase(Locale.ROOT);
-        if (v.equals("CONTADO")) return "Contado";
-        if (v.equals("FINANCIAMIENTO")) return "Financiamiento";
-        return fp.trim();
     }
 }
