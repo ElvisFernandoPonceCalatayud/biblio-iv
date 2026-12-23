@@ -1,0 +1,31 @@
+﻿Requisito,CasoDePrueba,Nivel,Tecnica,Prioridad,Automatizable,SemanaImplementacion
+REQ-CAT-01 Catalogo muestra solo motos Bajaj Pulsar y Polux,CP-S02-01,UI/Funcional,EP,Alta,Si,semana-07-selenium-ide
+REQ-CAT-02 Busqueda por texto de modelo/codigo,CP-S02-02,UI/Funcional,EP,Alta,Si,semana-08-selenium-webdriver
+REQ-CAT-02 Busqueda sin resultados muestra estado vacio,CP-S02-03,UI/Funcional,EP,Media,Si,semana-08-selenium-webdriver
+REQ-CAT-03 Filtro por marca Bajaj Pulsar,CP-S02-04,UI+API,EP,Alta,Si,semana-05-integracion-postman
+REQ-CAT-03 Filtro por marca Polux,CP-S02-05,UI+API,EP,Alta,Si,semana-05-integracion-postman
+REQ-CAT-04 Filtro por rango de precio (limite igual),CP-S02-06,UI+API,BVA,Media,Si,semana-05-integracion-postman
+REQ-CAT-04 Rango de precio invalido (min>max),CP-S02-07,UI+API,BVA,Media,Si,semana-05-integracion-postman
+REQ-CAT-05 Filtros combinados marca+categoria+precio,CP-S02-08,UI+API,DT,Alta,Si,semana-06-automatizacion-newman
+REQ-CAT-06 Filtro por categoria,CP-S02-09,UI+API,EP,Media,Si,semana-05-integracion-postman
+REQ-CAT-07 Limpiar filtros restaura estado inicial,CP-S02-10,UI/Funcional,ST,Media,Si,semana-07-selenium-ide
+REQ-DET-01 Ficha tecnica /moto/{id} muestra datos completos,CP-S02-11,UI/Funcional,EP,Alta,Si,semana-08-selenium-webdriver
+REQ-DET-02 Ficha de moto inexistente responde 404,CP-S02-12,API/Integracion,EP,Alta,Si,semana-05-integracion-postman
+REQ-DET-03 Selector de color y agregar a cotizacion,CP-S02-13,UI/Funcional,ST,Alta,Si,semana-09-llenado-formularios
+REQ-DET-04 Moto agotada no permite cotizar,CP-S02-14,UI+API,ST,Alta,Si,semana-11-modales-alertas
+REQ-COT-01 Calculo subtotal IGV 18% y total,CP-S02-15,UI+API,EP,Alta,Si,semana-04-pruebas-unitarias-junit
+REQ-COT-02 Cantidad limite igual a stock,CP-S02-16,UI+API,BVA,Alta,Si,semana-04-pruebas-unitarias-junit
+REQ-COT-03 Rechazo por stock insuficiente,CP-S02-17,API/Integracion,BVA,Alta,Si,semana-05-integracion-postman
+REQ-COT-04 Cantidad invalida (0/negativa),CP-S02-18,UI+API,BVA,Media,Si,semana-04-pruebas-unitarias-junit
+REQ-COT-05 Cotizacion valida con DNI y Contado,CP-S02-19,UI+API,DT,Alta,Si,semana-09-llenado-formularios
+REQ-COT-05 Cotizacion valida con RUC y Financiamiento,CP-S02-20,UI+API,DT,Alta,Si,semana-09-llenado-formularios
+REQ-COT-06 Validacion DNI 8 digitos,CP-S02-21,UI+API,BVA,Alta,Si,semana-03-pruebas-caja-blanca
+REQ-COT-06 Validacion RUC 11 digitos,CP-S02-22,UI+API,BVA,Alta,Si,semana-03-pruebas-caja-blanca
+REQ-COT-07 Validacion telefono 9 digitos y correo,CP-S02-23,UI+API,EP,Alta,Si,semana-09-llenado-formularios
+REQ-COT-08 Aceptacion de terminos obligatoria,CP-S02-24,UI/Funcional,DT,Alta,Si,semana-09-llenado-formularios
+REQ-COT-09 No confirmar cotizacion con carrito vacio,CP-S02-25,UI/Funcional,ST,Alta,Si,semana-11-modales-alertas
+REQ-CON-01 Formulario contacto envio exitoso,CP-S02-26,UI+API,EP,Alta,Si,semana-09-llenado-formularios
+REQ-CON-02 Validacion campos contacto,CP-S02-27,UI/Funcional,EP,Media,Si,semana-09-llenado-formularios
+REQ-ADM-01 Crear motocicleta (CRUD),CP-S02-28,UI+API,EP,Alta,Si,semana-10-listas-elementos-complejos
+REQ-ADM-02 Rechazo codigo duplicado (409),CP-S02-29,API/Integracion,EP,Alta,Si,semana-05-integracion-postman
+REQ-ADM-03 Editar precio/stock y eliminar con confirmacion,CP-S02-30,UI+API,ST,Alta,Si,semana-11-modales-alertas
