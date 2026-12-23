@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head th:fragment="head(title)">
   <meta charset="UTF-8">
@@ -21,7 +21,7 @@
     <div class="collapse navbar-collapse" id="navbarMain">
       <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
         <li class="nav-item"><a class="nav-link" th:classappend="${paginaActiva}=='inicio' ? ' active'" th:href="@{/}" id="navInicio" data-testid="nav-inicio">Inicio</a></li>
-        <li class="nav-item"><a class="nav-link" th:classappend="${paginaActiva}=='cotizar' ? ' active'" th:href="@{/cotizar}" id="navCotizar" data-testid="nav-cotizar">Cotizar <span class="badge text-bg-light ms-1" id="cartBadge" data-testid="cart-badge" style="display:none;">0</span></a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${paginaActiva}=='cotizar' ? ' active'" th:href="@{/cotizar}" id="navCotizar" data-testid="nav-cotizar">Cotizar<span class="badge text-bg-light ms-1" id="cartBadge" data-testid="cart-badge" style="display:none;"></span></a></li>
         <li class="nav-item"><a class="nav-link" th:classappend="${paginaActiva}=='contacto' ? ' active'" th:href="@{/contacto}" id="navContacto" data-testid="nav-contacto">Contacto</a></li>
         <li class="nav-item"><a class="nav-link" th:classappend="${paginaActiva}=='admin' ? ' active'" th:href="@{/admin}" id="navAdmin" data-testid="nav-admin">Admin</a></li>
         <li class="nav-item ms-lg-2"><a class="nav-link btn-cta-nav" th:href="@{/#catalogo}" id="navCatalogoCta" data-testid="nav-catalogo-cta">Ver catálogo</a></li>

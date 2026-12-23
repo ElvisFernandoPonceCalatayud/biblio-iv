@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Detalle de motocicleta | Henvi del Sur')}"></head>
 <body>
@@ -35,6 +35,7 @@
             </div>
 
             <p class="text-secondary" id="detalleDescripcion" data-testid="detalle-descripcion" th:text="${moto.descripcion}">Descripción</p>
+            <p class="mb-3"><a href="#detalleSpecs" id="linkFichaTecnica" class="link-primary fw-semibold" data-testid="link-ficha-tecnica">Ver ficha t&#233;cnica</a></p>
 
             <div class="specs-grid" id="detalleSpecs" data-testid="detalle-specs">
               <div class="spec-box"><span class="s-label">Categoría</span><span class="s-value" id="specCategoria" data-testid="spec-categoria" th:text="${moto.categoria}">-</span></div>
