@@ -1,0 +1,665 @@
+{
+  "id": "9f3c2b1a-7d4e-4a8b-9c1d-2e3f4a5b6c7d",
+  "version": "2.0",
+  "name": "henvi-motos",
+  "url": "http://localhost:8080",
+  "tests": [
+    {
+      "id": "t1-buscar-filtrar-moto",
+      "name": "01_Buscar_y_filtrar_moto_Bajaj_Pulsar",
+      "commands": [
+        {
+          "id": "t1c1",
+          "comment": "Abrir catálogo",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "t1c2",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "t1c3",
+          "comment": "Esperar carga del catálogo",
+          "command": "waitForElementVisible",
+          "target": "css=[data-testid='filtro-marca']",
+          "targets": [
+            [
+              "css=[data-testid='filtro-marca']",
+              "css:data-attr"
+            ],
+            [
+              "id=filtroMarca",
+              "id"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "t1c4",
+          "comment": "Seleccionar marca Bajaj Pulsar",
+          "command": "select",
+          "target": "id=filtroMarca",
+          "targets": [
+            [
+              "id=filtroMarca",
+              "id"
+            ],
+            [
+              "css=[data-testid='filtro-marca']",
+              "css:data-attr"
+            ]
+          ],
+          "value": "label=Bajaj Pulsar"
+        },
+        {
+          "id": "t1c5",
+          "comment": "Escribir texto de búsqueda",
+          "command": "type",
+          "target": "id=filtroTexto",
+          "targets": [
+            [
+              "id=filtroTexto",
+              "id"
+            ],
+            [
+              "css=[data-testid='filtro-texto']",
+              "css:data-attr"
+            ]
+          ],
+          "value": "Pulsar"
+        },
+        {
+          "id": "t1c6",
+          "comment": "Aplicar filtros",
+          "command": "click",
+          "target": "id=btnAplicarFiltros",
+          "targets": [
+            [
+              "id=btnAplicarFiltros",
+              "id"
+            ],
+            [
+              "css=[data-testid='btn-aplicar-filtros']",
+              "css:data-attr"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "t1c7",
+          "comment": "Esperar resultado filtrado",
+          "command": "waitForElementVisible",
+          "target": "css=[data-testid='moto-card']",
+          "targets": [
+            [
+              "css=[data-testid='moto-card']",
+              "css:data-attr"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "t1c8",
+          "comment": "Validar que se muestra una moto Bajaj Pulsar",
+          "command": "assertText",
+          "target": "css=[data-testid='moto-marca']",
+          "targets": [
+            [
+              "css=[data-testid='moto-marca']",
+              "css:data-attr"
+            ]
+          ],
+          "value": "Bajaj Pulsar"
+        },
+        {
+          "id": "t1c9",
+          "comment": "Validar que existe botón ver detalle",
+          "command": "assertElementPresent",
+          "target": "css=[data-testid='btn-ver-detalle']",
+          "targets": [
+            [
+              "css=[data-testid='btn-ver-detalle']",
+              "css:data-attr"
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "t2-detalle-agregar-cotizacion",
+      "name": "02_Ver_detalle_cambiar_color_y_agregar_a_cotizacion",
+      "commands": [
+        {
+          "id": "t2c1",
+          "comment": "Abrir detalle de moto (id 1)",
+          "command": "open",
+          "target": "/moto/1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "t2c2",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "t2c3",
+          "comment": "Esperar información de detalle",
+          "command": "waitForElementVisible",
+          "target": "id=detalleTitulo",
+          "targets": [
+            [
+              "id=detalleTitulo",
+              "id"
+            ],
+            [
+              "css=[data-testid='detalle-titulo']",
+              "css:data-attr"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "t2c4",
+          "comment": "Validar marca visible",
+          "command": "assertElementPresent",
+          "target": "css=[data-testid='detalle-marca']",
+          "targets": [
+            [
+              "css=[data-testid='detalle-marca']",
+              "css:data-attr"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "t2c5",
+          "comment": "Cambiar color de preferencia",
+          "command": "select",
+          "target": "id=selectColor",
+          "targets": [
+            [
+              "id=selectColor",
+              "id"
+            ],
+            [
+              "css=[data-testid='select-color']",
+              "css:data-attr"
+            ]
+          ],
+          "value": "label=Rojo"
+        },
+        {
+          "id": "t2c6",
+          "comment": "Validar color seleccionado",
+          "command": "assertValue",
+          "target": "id=selectColor",
+          "targets": [
+            [
+              "id=selectColor",
+              "id"
+            ]
+          ],
+          "value": "Rojo"
+        },
+        {
+          "id": "t2c7",
+          "comment": "Agregar a cotización",
+          "command": "click",
+          "target": "id=btnAgregarCotizacion",
+          "targets": [
+            [
+              "id=btnAgregarCotizacion",
+              "id"
+            ],
+            [
+              "css=[data-testid='btn-agregar-cotizacion']",
+              "css:data-attr"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "t2c8",
+          "comment": "Esperar toast de confirmación",
+          "command": "waitForElementVisible",
+          "target": "css=.toast-henvi.show",
+          "targets": [
+            [
+              "css=.toast-henvi.show",
+              "css:finder"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "t2c9",
+          "comment": "Validar mensaje de agregado",
+          "command": "assertText",
+          "target": "css=.toast-henvi.show",
+          "targets": [
+            [
+              "css=.toast-henvi.show",
+              "css:finder"
+            ]
+          ],
+          "value": "Motocicleta agregada a la cotización. Ver cotización"
+        }
+      ]
+    },
+    {
+      "id": "t3-completar-cotizacion",
+      "name": "03_Completar_cotizacion_y_validar_confirmacion",
+      "commands": [
+        {
+          "id": "t3c1",
+          "comment": "Preparar carrito: abrir detalle y agregar",
+          "command": "open",
+          "target": "/moto/1",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "t3c2",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "t3c3",
+          "comment": "Esperar botón agregar",
+          "command": "waitForElementVisible",
+          "target": "id=btnAgregarCotizacion",
+          "targets": [
+            [
+              "id=btnAgregarCotizacion",
+              "id"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "t3c4",
+          "comment": "Agregar moto a cotización",
+          "command": "click",
+          "target": "id=btnAgregarCotizacion",
+          "targets": [
+            [
+              "id=btnAgregarCotizacion",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "t3c5",
+          "comment": "Ir a página de cotizar",
+          "command": "open",
+          "target": "/cotizar",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "t3c6",
+          "comment": "Esperar formulario",
+          "command": "waitForElementVisible",
+          "target": "id=cotizacionForm",
+          "targets": [
+            [
+              "id=cotizacionForm",
+              "id"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "t3c7",
+          "comment": "Seleccionar tipo DNI",
+          "command": "click",
+          "target": "id=tipoDni",
+          "targets": [
+            [
+              "id=tipoDni",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "t3c8",
+          "comment": "Ingresar DNI",
+          "command": "type",
+          "target": "id=numeroDocumento",
+          "targets": [
+            [
+              "id=numeroDocumento",
+              "id"
+            ],
+            [
+              "css=[data-testid='numero-documento']",
+              "css:data-attr"
+            ]
+          ],
+          "value": "12345678"
+        },
+        {
+          "id": "t3c9",
+          "comment": "Ingresar nombre",
+          "command": "type",
+          "target": "id=nombreCliente",
+          "targets": [
+            [
+              "id=nombreCliente",
+              "id"
+            ]
+          ],
+          "value": "Juan Perez Quispe"
+        },
+        {
+          "id": "t3c10",
+          "comment": "Ingresar teléfono",
+          "command": "type",
+          "target": "id=telefonoCliente",
+          "targets": [
+            [
+              "id=telefonoCliente",
+              "id"
+            ]
+          ],
+          "value": "987654321"
+        },
+        {
+          "id": "t3c11",
+          "comment": "Ingresar correo",
+          "command": "type",
+          "target": "id=correoCliente",
+          "targets": [
+            [
+              "id=correoCliente",
+              "id"
+            ]
+          ],
+          "value": "juan.perez@mail.com"
+        },
+        {
+          "id": "t3c12",
+          "comment": "Seleccionar distrito",
+          "command": "select",
+          "target": "id=distritoCliente",
+          "targets": [
+            [
+              "id=distritoCliente",
+              "id"
+            ]
+          ],
+          "value": "label=Juliaca"
+        },
+        {
+          "id": "t3c13",
+          "comment": "Seleccionar forma de pago contado",
+          "command": "click",
+          "target": "id=pagoContado",
+          "targets": [
+            [
+              "id=pagoContado",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "t3c14",
+          "comment": "Aceptar términos",
+          "command": "click",
+          "target": "id=aceptaTerminos",
+          "targets": [
+            [
+              "id=aceptaTerminos",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "t3c15",
+          "comment": "Enviar cotización",
+          "command": "click",
+          "target": "id=btnEnviarCotizacion",
+          "targets": [
+            [
+              "id=btnEnviarCotizacion",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "t3c16",
+          "comment": "Esperar confirmación",
+          "command": "waitForElementVisible",
+          "target": "css=#modalConfirmacion.show",
+          "targets": [
+            [
+              "css=#modalConfirmacion.show",
+              "css:finder"
+            ]
+          ],
+          "value": "15000"
+        },
+        {
+          "id": "t3c17",
+          "comment": "Validar número de cotización",
+          "command": "assertElementPresent",
+          "target": "id=confNumero",
+          "targets": [
+            [
+              "id=confNumero",
+              "id"
+            ],
+            [
+              "css=[data-testid='conf-numero']",
+              "css:data-attr"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "t3c18",
+          "comment": "Validar cliente en confirmación",
+          "command": "assertText",
+          "target": "id=confCliente",
+          "targets": [
+            [
+              "id=confCliente",
+              "id"
+            ]
+          ],
+          "value": "Juan Perez Quispe"
+        }
+      ]
+    },
+    {
+      "id": "t4-contacto-exito",
+      "name": "04_Enviar_consulta_contacto_y_validar_exito",
+      "commands": [
+        {
+          "id": "t4c1",
+          "comment": "Abrir contacto",
+          "command": "open",
+          "target": "/contacto",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "t4c2",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "t4c3",
+          "comment": "Esperar formulario",
+          "command": "waitForElementVisible",
+          "target": "id=contactoForm",
+          "targets": [
+            [
+              "id=contactoForm",
+              "id"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "t4c4",
+          "comment": "Ingresar nombre",
+          "command": "type",
+          "target": "id=contactoNombre",
+          "targets": [
+            [
+              "id=contactoNombre",
+              "id"
+            ],
+            [
+              "css=[data-testid='contacto-nombre']",
+              "css:data-attr"
+            ]
+          ],
+          "value": "Maria Lopez"
+        },
+        {
+          "id": "t4c5",
+          "comment": "Ingresar teléfono",
+          "command": "type",
+          "target": "id=contactoTelefonoInput",
+          "targets": [
+            [
+              "id=contactoTelefonoInput",
+              "id"
+            ]
+          ],
+          "value": "951111222"
+        },
+        {
+          "id": "t4c6",
+          "comment": "Ingresar correo",
+          "command": "type",
+          "target": "id=contactoCorreoInput",
+          "targets": [
+            [
+              "id=contactoCorreoInput",
+              "id"
+            ]
+          ],
+          "value": "maria.lopez@mail.com"
+        },
+        {
+          "id": "t4c7",
+          "comment": "Ingresar mensaje",
+          "command": "type",
+          "target": "id=contactoMensaje",
+          "targets": [
+            [
+              "id=contactoMensaje",
+              "id"
+            ]
+          ],
+          "value": "Deseo información sobre la Bajaj Pulsar NS200 y sus formas de pago."
+        },
+        {
+          "id": "t4c8",
+          "comment": "Enviar consulta",
+          "command": "click",
+          "target": "id=btnEnviarContacto",
+          "targets": [
+            [
+              "id=btnEnviarContacto",
+              "id"
+            ],
+            [
+              "css=[data-testid='btn-enviar-contacto']",
+              "css:data-attr"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "t4c9",
+          "comment": "Esperar mensaje de éxito",
+          "command": "waitForElementVisible",
+          "target": "id=contactoExito",
+          "targets": [
+            [
+              "id=contactoExito",
+              "id"
+            ],
+            [
+              "css=[data-testid='contacto-exito']",
+              "css:data-attr"
+            ]
+          ],
+          "value": "15000"
+        },
+        {
+          "id": "t4c10",
+          "comment": "Validar título de éxito visible",
+          "command": "assertElementPresent",
+          "target": "id=contactoExitoTitulo",
+          "targets": [
+            [
+              "id=contactoExitoTitulo",
+              "id"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "t4c11",
+          "comment": "Validar detalle de registro (nombre/correo)",
+          "command": "assertElementPresent",
+          "target": "id=contactoExitoDetalle",
+          "targets": [
+            [
+              "id=contactoExitoDetalle",
+              "id"
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "suite-semana-07",
+      "name": "Semana 07 - Suite Funcional Henvi Motos",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "t1-buscar-filtrar-moto",
+        "t2-detalle-agregar-cotizacion",
+        "t3-completar-cotizacion",
+        "t4-contacto-exito"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost:8080"
+  ],
+  "plugins": []
+}
