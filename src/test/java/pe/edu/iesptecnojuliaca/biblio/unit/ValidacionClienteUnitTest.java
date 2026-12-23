@@ -4,24 +4,24 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import pe.edu.iesptecnojuliaca.biblio.exception.BadRequestException;
 import pe.edu.iesptecnojuliaca.biblio.service.ValidacionClienteService;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("ValidacionClienteService - validaciones de cliente/cotización (Semana 03)")
+@DisplayName("ValidacionClienteService - validaciones de cliente/cotización")
 class ValidacionClienteUnitTest {
 
     private ValidacionClienteService validacionClienteService;
 
     @BeforeEach
     void setUp() {
-        // Arrange (común): instancia limpia del validador
+        // Arrange (común)
         validacionClienteService = new ValidacionClienteService();
     }
 
     @AfterEach
     void tearDown() {
-        // Limpieza (si aplica)
         validacionClienteService = null;
     }
 
@@ -30,7 +30,6 @@ class ValidacionClienteUnitTest {
     class Documento {
 
         @Test
-        @Disabled("Implementación completa en Semana 04")
         @DisplayName("debe aceptar DNI válido de 8 dígitos")
         void debeAceptarDniValido() {
             // Arrange
@@ -38,27 +37,23 @@ class ValidacionClienteUnitTest {
             String numero = "12345678";
 
             // Act + Assert
-            // assertDoesNotThrow(() -> validacionClienteService.validarNumeroDocumento(tipo, numero));
-            assertEquals(8, numero.length());
-            fail("Pendiente Semana 04");
+            assertDoesNotThrow(() -> validacionClienteService.validarNumeroDocumento(tipo, numero));
         }
 
         @ParameterizedTest(name = "DNI inválido: [{0}]")
-        @ValueSource(strings = {"1234567", "123456789", "ABCDEFGH", "", "12 34567"})
-        @Disabled("Implementación completa en Semana 04")
+        @ValueSource(strings = {"1234567", "123456789", "ABCDEFGH", "", "12 34567", "1234abcd"})
         @DisplayName("debe rechazar DNI inválido (BVA/EP)")
         void debeRechazarDniInvalido(String dni) {
             // Arrange
             String tipo = "DNI";
 
             // Act + Assert
-            // assertThrows(BadRequestException.class, () -> validacionClienteService.validarNumeroDocumento(tipo, dni));
-            assertNotNull(dni);
-            fail("Pendiente Semana 04");
+            BadRequestException ex = assertThrows(BadRequestException.class,
+                    () -> validacionClienteService.validarNumeroDocumento(tipo, dni));
+            assertTrue(ex.getMessage().contains("DNI"));
         }
 
         @Test
-        @Disabled("Implementación completa en Semana 04")
         @DisplayName("debe aceptar RUC válido de 11 dígitos")
         void debeAceptarRucValido() {
             // Arrange
@@ -66,23 +61,36 @@ class ValidacionClienteUnitTest {
             String numero = "20123456789";
 
             // Act + Assert
-            // assertDoesNotThrow(() -> validacionClienteService.validarNumeroDocumento(tipo, numero));
-            assertEquals(11, numero.length());
-            fail("Pendiente Semana 04");
+            assertDoesNotThrow(() -> validacionClienteService.validarNumeroDocumento(tipo, numero));
         }
 
         @ParameterizedTest(name = "RUC inválido: [{0}]")
-        @ValueSource(strings = {"2012345678", "201234567890", "2012345678A", ""})
-        @Disabled("Implementación completa en Semana 04")
+        @ValueSource(strings = {"2012345678", "201234567890", "2012345678A", "", "20123"})
         @DisplayName("debe rechazar RUC inválido (BVA/EP)")
         void debeRechazarRucInvalido(String ruc) {
             // Arrange
             String tipo = "RUC";
 
             // Act + Assert
-            // assertThrows(BadRequestException.class, () -> validacionClienteService.validarNumeroDocumento(tipo, ruc));
-            assertNotNull(ruc);
-            fail("Pendiente Semana 04");
+            BadRequestException ex = assertThrows(BadRequestException.class,
+                    () -> validacionClienteService.validarNumeroDocumento(tipo, ruc));
+            assertTrue(ex.getMessage().contains("RUC"));
+        }
+
+        @ParameterizedTest(name = "tipo documento inválido: [{0}]")
+        @ValueSource(strings = {"CE", "PASAPORTE", "", "DNI "})
+        @DisplayName("debe rechazar tipo de documento inválido")
+        void debeRechazarTipoDocumentoInvalido(String tipo) {
+            // Arrange
+            String tipoLimpio = tipo == null ? null : tipo; // mantener tal cual
+
+            // Act + Assert
+            // "DNI " se normaliza y es válido; ajustamos expectativa
+            if ("DNI ".equals(tipo)) {
+                assertDoesNotThrow(() -> validacionClienteService.validarTipoDocumento(tipo));
+            } else {
+                assertThrows(BadRequestException.class, () -> validacionClienteService.validarTipoDocumento(tipoLimpio));
+            }
         }
     }
 
@@ -90,50 +98,38 @@ class ValidacionClienteUnitTest {
     @DisplayName("Teléfono y correo")
     class Contacto {
 
-        @Test
-        @Disabled("Implementación completa en Semana 04")
-        @DisplayName("debe aceptar teléfono de 9 dígitos")
-        void debeAceptarTelefonoValido() {
-            // Arrange
-            String telefono = "951000000";
-
-            // Act + Assert
-            // assertDoesNotThrow(() -> validacionClienteService.validarTelefono(telefono));
-            assertEquals(9, telefono.length());
-            fail("Pendiente Semana 04");
+        @ParameterizedTest(name = "teléfono válido: {0}")
+        @ValueSource(strings = {"951000000", "999888777", "900000000"})
+        @DisplayName("debe aceptar teléfono peruano de 9 dígitos")
+        void debeAceptarTelefonoValido(String telefono) {
+            // Arrange / Act / Assert
+            assertDoesNotThrow(() -> validacionClienteService.validarTelefono(telefono));
         }
 
         @ParameterizedTest(name = "teléfono inválido: [{0}]")
-        @ValueSource(strings = {"95100000", "9510000000", "95A000000", ""})
-        @Disabled("Implementación completa en Semana 04")
+        @ValueSource(strings = {"95100000", "9510000000", "95A000000", "", "+51951000000", "951 000 000"})
         @DisplayName("debe rechazar teléfono inválido")
         void debeRechazarTelefonoInvalido(String telefono) {
             // Arrange / Act / Assert
-            // assertThrows(BadRequestException.class, () -> validacionClienteService.validarTelefono(telefono));
-            assertNotNull(telefono);
-            fail("Pendiente Semana 04");
+            BadRequestException ex = assertThrows(BadRequestException.class,
+                    () -> validacionClienteService.validarTelefono(telefono));
+            assertTrue(ex.getMessage().contains("teléfono"));
         }
 
         @ParameterizedTest(name = "correo válido: {0}")
-        @ValueSource(strings = {"cliente@correo.com", "ventas@henvidelsur.pe", "a.b_c@dominio.org"})
-        @Disabled("Implementación completa en Semana 04")
+        @ValueSource(strings = {"cliente@correo.com", "ventas@henvidelsur.pe", "a.b_c@dominio.org", "JUAN@MAIL.COM"})
         @DisplayName("debe aceptar correos válidos")
         void debeAceptarCorreoValido(String correo) {
             // Arrange / Act / Assert
-            // assertDoesNotThrow(() -> validacionClienteService.validarCorreo(correo));
-            assertNotNull(correo);
-            fail("Pendiente Semana 04");
+            assertDoesNotThrow(() -> validacionClienteService.validarCorreo(correo));
         }
 
         @ParameterizedTest(name = "correo inválido: [{0}]")
-        @ValueSource(strings = {"juan@correo", "juancorreo.com", "@correo.com", "", "juan @correo.com"})
-        @Disabled("Implementación completa en Semana 04")
+        @ValueSource(strings = {"juan@correo", "juancorreo.com", "@correo.com", "", "juan @correo.com", "a@b"})
         @DisplayName("debe rechazar correos inválidos")
         void debeRechazarCorreoInvalido(String correo) {
             // Arrange / Act / Assert
-            // assertThrows(BadRequestException.class, () -> validacionClienteService.validarCorreo(correo));
-            assertNotNull(correo);
-            fail("Pendiente Semana 04");
+            assertThrows(BadRequestException.class, () -> validacionClienteService.validarCorreo(correo));
         }
     }
 
@@ -141,57 +137,75 @@ class ValidacionClienteUnitTest {
     @DisplayName("Forma de pago y términos")
     class FormaPagoYTerminos {
 
-        @ParameterizedTest(name = "forma de pago válida: {0}")
-        @CsvSource({"Contado,Contado", "Financiamiento,Financiamiento", "contado,Contado", "FINANCIAMIENTO,Financiamiento"})
-        @Disabled("Implementación completa en Semana 04")
+        @ParameterizedTest(name = "forma de pago válida: {0} -> {1}")
+        @CsvSource({"Contado,Contado", "Financiamiento,Financiamiento", "contado,Contado", "FINANCIAMIENTO,Financiamiento", " financiamiento ,Financiamiento"})
         @DisplayName("debe aceptar y normalizar forma de pago válida")
         void debeAceptarFormaPagoValida(String entrada, String esperado) {
             // Arrange
             // Act
-            // String normalizado = validacionClienteService.normalizarFormaPago(entrada);
+            String normalizado = validacionClienteService.normalizarFormaPago(entrada);
 
             // Assert
-            // assertEquals(esperado, normalizado);
-            assertNotNull(entrada);
-            assertNotNull(esperado);
-            fail("Pendiente Semana 04");
+            assertEquals(esperado, normalizado);
+            assertDoesNotThrow(() -> validacionClienteService.validarFormaPago(entrada));
         }
 
         @ParameterizedTest(name = "forma de pago inválida: [{0}]")
         @ValueSource(strings = {"Credito", "Tarjeta", "", " "})
-        @Disabled("Implementación completa en Semana 04")
         @DisplayName("debe rechazar forma de pago inválida")
         void debeRechazarFormaPagoInvalida(String formaPago) {
             // Arrange / Act / Assert
-            // assertThrows(BadRequestException.class, () -> validacionClienteService.validarFormaPago(formaPago));
-            assertNotNull(formaPago);
-            fail("Pendiente Semana 04");
+            assertThrows(BadRequestException.class, () -> validacionClienteService.validarFormaPago(formaPago));
         }
 
         @Test
-        @Disabled("Implementación completa en Semana 04")
         @DisplayName("debe rechazar cuando no acepta términos")
         void debeRechazarCuandoNoAceptaTerminos() {
             // Arrange
             Boolean acepta = false;
 
             // Act + Assert
-            // assertThrows(BadRequestException.class, () -> validacionClienteService.validarAceptaTerminos(acepta));
-            assertFalse(acepta);
-            fail("Pendiente Semana 04");
+            BadRequestException ex = assertThrows(BadRequestException.class,
+                    () -> validacionClienteService.validarAceptaTerminos(acepta));
+            assertTrue(ex.getMessage().toLowerCase().contains("términos"));
         }
 
         @Test
-        @Disabled("Implementación completa en Semana 04")
+        @DisplayName("debe rechazar cuando términos es null")
+        void debeRechazarCuandoTerminosEsNull() {
+            // Arrange / Act / Assert
+            assertThrows(BadRequestException.class, () -> validacionClienteService.validarAceptaTerminos(null));
+        }
+
+        @Test
         @DisplayName("debe aceptar cuando acepta términos")
         void debeAceptarCuandoAceptaTerminos() {
             // Arrange
             Boolean acepta = true;
 
             // Act + Assert
-            // assertDoesNotThrow(() -> validacionClienteService.validarAceptaTerminos(acepta));
-            assertTrue(acepta);
-            fail("Pendiente Semana 04");
+            assertDoesNotThrow(() -> validacionClienteService.validarAceptaTerminos(acepta));
+        }
+    }
+
+    @Nested
+    @DisplayName("Reglas de marca (negocio Henvi)")
+    class MarcaNegocio {
+
+        @ParameterizedTest(name = "marca permitida: {0}")
+        @ValueSource(strings = {"Bajaj Pulsar", "Polux", "bajaj pulsar", "POLUX"})
+        @DisplayName("debe reconocer marcas permitidas")
+        void debeReconocerMarcasPermitidas(String marca) {
+            // Arrange / Act / Assert
+            assertTrue(validacionClienteService.esMarcaPermitida(marca));
+        }
+
+        @ParameterizedTest(name = "marca no permitida: {0}")
+        @ValueSource(strings = {"Honda", "Yamaha", "", "Bajaj"})
+        @DisplayName("debe rechazar marcas no permitidas")
+        void debeRechazarMarcasNoPermitidas(String marca) {
+            // Arrange / Act / Assert
+            assertFalse(validacionClienteService.esMarcaPermitida(marca));
         }
     }
 }
