@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${title}">Henvi del Sur</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark navbar-henvi fixed-top" id="mainNavbar" data-testid="navbar">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" th:href="@{/}" id="brandLink" data-testid="brand-link">
+      <span class="brand-icon">H</span>
+      <span>HENVI <span class="brand-accent">DEL SUR</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Abrir menú" id="navbarToggler" data-testid="navbar-toggler">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" th:classappend="${paginaActiva}=='inicio' ? ' active'" th:href="@{/}" id="navInicio" data-testid="nav-inicio">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${paginaActiva}=='cotizar' ? ' active'" th:href="@{/cotizar}" id="navCotizar" data-testid="nav-cotizar">Cotizar <span class="badge text-bg-light ms-1" id="cartBadge" data-testid="cart-badge" style="display:none;">0</span></a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${paginaActiva}=='contacto' ? ' active'" th:href="@{/contacto}" id="navContacto" data-testid="nav-contacto">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${paginaActiva}=='admin' ? ' active'" th:href="@{/admin}" id="navAdmin" data-testid="nav-admin">Admin</a></li>
+        <li class="nav-item ms-lg-2"><a class="nav-link btn-cta-nav" th:href="@{/#catalogo}" id="navCatalogoCta" data-testid="nav-catalogo-cta">Ver catálogo</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<footer th:fragment="footer" class="footer-henvi" id="footer" data-testid="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand">HENVI <span>DEL SUR</span></div>
+        <p class="footer-desc">Tu concesionario de confianza en Juliaca. Especialistas en motocicletas <strong>Bajaj Pulsar</strong> y <strong>Polux</strong>, con atención personalizada y las mejores opciones para tu movilidad.</p>
+        <div class="d-flex gap-2 mt-3">
+          <span class="badge text-bg-primary">Bajaj Pulsar</span>
+          <span class="badge text-bg-secondary">Polux</span>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <h5>Empresa</h5>
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/#catalogo}">Catálogo</a>
+        <a th:href="@{/cotizar}">Cotizar</a>
+        <a th:href="@{/contacto}">Contacto</a>
+        <a th:href="@{/admin}">Administración</a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>Marcas</h5>
+        <a th:href="@{/(marca='Bajaj Pulsar')}">Bajaj Pulsar</a>
+        <a th:href="@{/(marca='Polux')}">Polux</a>
+        <a th:href="@{/#catalogo}">Modelos urbanos</a>
+        <a th:href="@{/#catalogo}">Modelos deportivos</a>
+        <a th:href="@{/#catalogo}">Doble propósito</a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>Contacto</h5>
+        <div class="footer-contact-item"><span class="fc-icon">&#9906;</span><span>Jr. Enrique Meiggs 105, Juliaca, Puno, Perú</span></div>
+        <div class="footer-contact-item"><span class="fc-icon">&#9990;</span><span>+51 951 000 000</span></div>
+        <div class="footer-contact-item"><span class="fc-icon">&#9993;</span><span>ventas@henvidelsur.pe</span></div>
+        <div class="footer-contact-item"><span class="fc-icon">&#9719;</span><span>Lun - Sáb: 8:30 am - 7:00 pm</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div>&copy; 2026 Grupo Henvi del Sur E.I.R.L. Todos los derechos reservados.</div>
+      <div>Juliaca, Puno - Perú | Venta exclusiva de motocicletas Bajaj Pulsar y Polux</div>
+    </div>
+  </div>
+</footer>
+
+<div th:fragment="scripts">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script th:src="@{/js/app.js}"></script>
+</div>
+
+</body>
+</html>

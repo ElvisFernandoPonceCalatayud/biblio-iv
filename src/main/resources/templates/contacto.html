@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contacto | Henvi del Sur - Juliaca')}"></head>
+<body>
+  <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+  <section class="page-hero" id="contactoHero" data-testid="contacto-hero">
+    <div class="container">
+      <h1 id="contactoTitle" data-testid="contacto-title">Contáctanos</h1>
+      <p id="contactoSubtitle">Estamos en Juliaca para ayudarte a encontrar tu motocicleta Bajaj Pulsar o Polux ideal.</p>
+    </div>
+  </section>
+
+  <main class="section-pad section-soft" id="contactoMain" data-testid="contacto-main">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="contact-info-card" id="contactoInfoCard" data-testid="contacto-info-card">
+            <h3>Grupo Henvi del Sur E.I.R.L.</h3>
+            <p style="color:#c7d8ec; margin-bottom:1.5rem;">Venta exclusiva de motocicletas <strong style="color:#fff;">Bajaj Pulsar</strong> y <strong style="color:#fff;">Polux</strong>. Visítanos o escríbenos para recibir asesoría personalizada.</p>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon">&#9906;</div>
+              <div>
+                <h5>Dirección</h5>
+                <p id="contactoDireccion" data-testid="contacto-direccion">Jr. Enrique Meiggs 105,<br>Juliaca, Puno, Perú</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">&#9990;</div>
+              <div>
+                <h5>Teléfono / WhatsApp</h5>
+                <p id="contactoTelefono" data-testid="contacto-telefono">+51 951 000 000</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">&#9993;</div>
+              <div>
+                <h5>Correo electrónico</h5>
+                <p id="contactoCorreo" data-testid="contacto-correo">ventas@henvidelsur.pe</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">&#9719;</div>
+              <div>
+                <h5>Horario de atención</h5>
+                <p id="contactoHorario" data-testid="contacto-horario">Lunes a Sábado: 8:30 am - 7:00 pm<br>Domingos: previa coordinación</p>
+              </div>
+            </div>
+
+            <hr style="border-color:rgba(255,255,255,0.15); margin:1.5rem 0;">
+            <div class="d-flex gap-2 flex-wrap">
+              <span class="badge text-bg-light">Bajaj Pulsar</span>
+              <span class="badge text-bg-primary">Polux</span>
+              <span class="badge" style="background:rgba(255,255,255,0.15);">Juliaca - Puno</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="card-panel" id="contactoFormCard" data-testid="contacto-form-card">
+            <div class="card-panel-title">Envíanos una consulta</div>
+            <p class="text-muted mb-4">Completa el formulario y te responderemos a la brevedad. También puedes visitarnos en nuestra tienda.</p>
+
+            <form id="contactoForm" name="contactoForm" novalidate data-testid="contacto-form">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="contactoNombre" class="form-label">Nombre completo <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="contactoNombre" name="nombre" placeholder="Tu nombre" required minlength="3" data-testid="contacto-nombre">
+                  <div class="invalid-feedback">Ingrese su nombre (mínimo 3 caracteres).</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="contactoTelefonoInput" class="form-label">Teléfono <span class="text-danger">*</span></label>
+                  <input type="tel" class="form-control" id="contactoTelefonoInput" name="telefono" placeholder="Ej: 951000000" required data-testid="contacto-telefono-input">
+                  <div class="invalid-feedback">Ingrese un teléfono válido (9 dígitos).</div>
+                </div>
+                <div class="col-12">
+                  <label for="contactoCorreoInput" class="form-label">Correo electrónico <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control" id="contactoCorreoInput" name="correo" placeholder="correo@ejemplo.com" required data-testid="contacto-correo-input">
+                  <div class="invalid-feedback">Ingrese un correo válido.</div>
+                </div>
+                <div class="col-12">
+                  <label for="contactoMensaje" class="form-label">Mensaje / Consulta <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="contactoMensaje" name="mensaje" rows="5" placeholder="Cuéntanos qué motocicleta te interesa o en qué podemos ayudarte..." required minlength="10" data-testid="contacto-mensaje"></textarea>
+                  <div class="invalid-feedback">Ingrese su mensaje (mínimo 10 caracteres).</div>
+                </div>
+                <div class="col-12">
+                  <div id="contactoAlert" class="alert d-none" role="alert" data-testid="contacto-alert"></div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary-henvi btn-lg" id="btnEnviarContacto" data-testid="btn-enviar-contacto">
+                    <span id="btnContactoText">Enviar consulta</span>
+                    <span id="btnContactoSpinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div id="contactoExito" class="d-none mt-4" data-testid="contacto-exito">
+              <div class="alert alert-success mb-0" style="border-radius:14px;">
+                <h5 class="fw-bold mb-2" id="contactoExitoTitulo">¡Mensaje enviado!</h5>
+                <p class="mb-2" id="contactoExitoMsg">Gracias por contactarte con Henvi del Sur. Hemos recibido tu consulta y te responderemos pronto.</p>
+                <div class="small text-muted" id="contactoExitoDetalle"></div>
+                <button type="button" class="btn btn-sm btn-outline-success mt-3" id="btnNuevaConsulta" data-testid="btn-nueva-consulta" style="border-radius:8px;">Enviar otra consulta</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer th:replace="~{fragments/layout :: footer}"></footer>
+  <div th:replace="~{fragments/layout :: scripts}"></div>
+
+  <script>
+    (function() {
+      const form = document.getElementById('contactoForm');
+      const alertEl = document.getElementById('contactoAlert');
+      const exito = document.getElementById('contactoExito');
+      const btn = document.getElementById('btnEnviarContacto');
+      const spinner = document.getElementById('btnContactoSpinner');
+      const btnText = document.getElementById('btnContactoText');
+      const tel = document.getElementById('contactoTelefonoInput');
+      tel.addEventListener('input', () => { tel.value = tel.value.replace(/\D/g, '').slice(0, 9); });
+
+      function showAlert(msg, type) {
+        alertEl.className = 'alert alert-' + type;
+        alertEl.textContent = msg;
+        alertEl.classList.remove('d-none');
+      }
+      function hideAlert() { alertEl.classList.add('d-none'); }
+
+      function validar() {
+        let ok = true;
+        const nombre = document.getElementById('contactoNombre');
+        const correo = document.getElementById('contactoCorreoInput');
+        const mensaje = document.getElementById('contactoMensaje');
+        [nombre, tel, correo, mensaje].forEach(el => el.classList.remove('is-invalid'));
+        if (nombre.value.trim().length < 3) { nombre.classList.add('is-invalid'); ok = false; }
+        if (!/^\d{9}$/.test(tel.value.trim())) { tel.classList.add('is-invalid'); ok = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.value.trim())) { correo.classList.add('is-invalid'); ok = false; }
+        if (mensaje.value.trim().length < 10) { mensaje.classList.add('is-invalid'); ok = false; }
+        return ok;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAlert();
+        exito.classList.add('d-none');
+        if (!validar()) { showAlert('Por favor corrige los campos marcados.', 'danger'); return; }
+
+        const payload = {
+          nombre: document.getElementById('contactoNombre').value.trim(),
+          telefono: tel.value.trim(),
+          correo: document.getElementById('contactoCorreoInput').value.trim(),
+          mensaje: document.getElementById('contactoMensaje').value.trim()
+        };
+
+        btn.disabled = true;
+        spinner.classList.remove('d-none');
+        btnText.textContent = 'Enviando...';
+
+        try {
+          // Simular carga asíncrona visible (~800ms) y enviar en paralelo
+          const [resp] = await Promise.all([
+            HENVI.api('/api/contacto', { method: 'POST', body: JSON.stringify(payload) }),
+            new Promise(resolve => setTimeout(resolve, 800))
+          ]);
+          form.reset();
+          form.classList.add('d-none');
+          document.getElementById('contactoExitoDetalle').textContent =
+            'Registrado para: ' + (resp.nombre || payload.nombre) + ' (' + (resp.correo || payload.correo) + ').';
+          exito.classList.remove('d-none');
+        } catch (err) {
+          let msg = err.message || 'No se pudo enviar la consulta.';
+          if (err.data && err.data.errors) msg = Object.values(err.data.errors).join(' ');
+          showAlert(msg, 'danger');
+        } finally {
+          btn.disabled = false;
+          spinner.classList.add('d-none');
+          btnText.textContent = 'Enviar consulta';
+        }
+      });
+
+      document.getElementById('btnNuevaConsulta').addEventListener('click', () => {
+        form.reset();
+        form.classList.remove('d-none');
+        exito.classList.add('d-none');
+        hideAlert();
+      });
+    })();
+  </script>
+</body>
+</html>

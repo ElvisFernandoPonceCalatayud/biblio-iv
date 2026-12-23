@@ -1,0 +1,406 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin | Henvi del Sur')}"></head>
+<body>
+  <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+  <section class="page-hero" id="adminHero" data-testid="admin-hero">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <h1 id="adminTitle" data-testid="admin-title">Panel de administración</h1>
+        <p id="adminSubtitle">Gestiona el catálogo de motocicletas Bajaj Pulsar y Polux: crear, editar, actualizar stock/precio y eliminar.</p>
+      </div>
+      <div>
+        <button type="button" class="btn btn-primary-henvi" id="btnNuevaMoto" data-testid="btn-nueva-moto">+ Nueva motocicleta</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="admin-wrap" id="adminMain" data-testid="admin-main">
+    <div class="container">
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="card-panel h-100">
+            <div class="text-muted small text-uppercase fw-bold">Motocicletas</div>
+            <div class="fs-3 fw-bold" style="color:var(--henvi-dark);" id="adminStatTotal" data-testid="admin-stat-total">0</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-panel h-100">
+            <div class="text-muted small text-uppercase fw-bold">Stock total</div>
+            <div class="fs-3 fw-bold" style="color:var(--henvi-dark);" id="adminStatStock" data-testid="admin-stat-stock">0</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-panel h-100">
+            <div class="text-muted small text-uppercase fw-bold">Marcas</div>
+            <div class="fs-5 fw-bold mt-2" style="color:var(--henvi-dark);">Bajaj Pulsar / Polux</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+          <div class="card-panel-title mb-0 border-0 pb-0">Listado de motocicletas</div>
+          <div class="d-flex gap-2">
+            <input type="text" class="form-control" id="adminBuscar" name="adminBuscar" placeholder="Buscar por código, marca o modelo..." style="max-width:320px;" data-testid="admin-buscar">
+            <button type="button" class="btn btn-outline-secondary" id="btnAdminRefrescar" data-testid="btn-admin-refrescar" style="border-radius:10px; font-weight:600;">Refrescar</button>
+          </div>
+        </div>
+
+        <div id="adminAlert" class="alert d-none" role="alert" data-testid="admin-alert"></div>
+
+        <div class="table-responsive table-admin">
+          <table class="table table-hover align-middle mb-0" id="tablaMotos" data-testid="tabla-motos">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Categoría</th>
+                <th>CC</th>
+                <th>Precio (S/)</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaMotosBody" data-testid="tabla-motos-body">
+              <!-- filas por JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="adminEmpty" class="text-center py-4 text-muted d-none" data-testid="admin-empty">No hay motocicletas para mostrar.</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Crear/Editar -->
+  <div class="modal fade" id="modalMoto" tabindex="-1" aria-labelledby="modalMotoLabel" aria-hidden="true" data-testid="modal-moto">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content" style="border-radius:16px; overflow:hidden;">
+        <div class="modal-header" style="background:var(--henvi-dark); color:#fff;">
+          <h5 class="modal-title fw-bold" id="modalMotoLabel">Nueva motocicleta</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form id="motoForm" name="motoForm" novalidate data-testid="moto-form">
+            <input type="hidden" id="motoId" name="id">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label for="motoCodigo" class="form-label">Código <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="motoCodigo" name="codigo" required data-testid="moto-codigo">
+                <div class="invalid-feedback">Código obligatorio.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="motoMarca" class="form-label">Marca <span class="text-danger">*</span></label>
+                <select class="form-select" id="motoMarca" name="marca" required data-testid="moto-marca">
+                  <option value="">Seleccione</option>
+                  <option value="Bajaj Pulsar">Bajaj Pulsar</option>
+                  <option value="Polux">Polux</option>
+                </select>
+                <div class="invalid-feedback">Seleccione una marca.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="motoModelo" class="form-label">Modelo <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="motoModelo" name="modelo" required data-testid="moto-modelo">
+                <div class="invalid-feedback">Modelo obligatorio.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="motoCategoria" class="form-label">Categoría <span class="text-danger">*</span></label>
+                <select class="form-select" id="motoCategoria" name="categoria" required data-testid="moto-categoria">
+                  <option value="">Seleccione</option>
+                  <option value="Urbana">Urbana</option>
+                  <option value="Deportiva">Deportiva</option>
+                  <option value="Utilitaria">Utilitaria</option>
+                  <option value="Doble propósito">Doble propósito</option>
+                </select>
+                <div class="invalid-feedback">Seleccione una categoría.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="motoCilindrada" class="form-label">Cilindrada (cc) <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="motoCilindrada" name="cilindrada" min="50" required data-testid="moto-cilindrada">
+                <div class="invalid-feedback">Ingrese cilindrada válida.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="motoPotencia" class="form-label">Potencia <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="motoPotencia" name="potencia" placeholder="Ej: 24.1 HP @ 9750 rpm" required data-testid="moto-potencia">
+                <div class="invalid-feedback">Potencia obligatoria.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="motoPrecio" class="form-label">Precio (S/) <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="motoPrecio" name="precioSoles" min="0" step="0.01" required data-testid="moto-precio">
+                <div class="invalid-feedback">Ingrese un precio válido.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="motoStock" class="form-label">Stock <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="motoStock" name="stock" min="0" step="1" required data-testid="moto-stock">
+                <div class="invalid-feedback">Ingrese un stock válido.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="motoColor" class="form-label">Color <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="motoColor" name="color" required data-testid="moto-color">
+                <div class="invalid-feedback">Color obligatorio.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="motoImagen" class="form-label">Ruta imagen <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="motoImagen" name="rutaImagen" placeholder="/img/moto-ns200.svg" required data-testid="moto-imagen">
+                <div class="invalid-feedback">Ruta de imagen obligatoria.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Vista previa</label>
+                <div class="border rounded-3 p-2 bg-light text-center" style="min-height:70px;">
+                  <img id="motoPreview" src="/img/moto-ns125.svg" alt="Vista previa" style="max-height:90px; max-width:100%; object-fit:contain;">
+                </div>
+              </div>
+              <div class="col-12">
+                <label for="motoDescripcion" class="form-label">Descripción <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="motoDescripcion" name="descripcion" rows="3" required data-testid="moto-descripcion"></textarea>
+                <div class="invalid-feedback">Descripción obligatoria.</div>
+              </div>
+            </div>
+            <div id="motoFormAlert" class="alert d-none mt-3 mb-0" role="alert" data-testid="moto-form-alert"></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" style="border-radius:10px;">Cancelar</button>
+          <button type="button" class="btn btn-primary-henvi" id="btnGuardarMoto" data-testid="btn-guardar-moto">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal eliminar -->
+  <div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="modalEliminarLabel" aria-hidden="true" data-testid="modal-eliminar">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:16px; overflow:hidden;">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title fw-bold" id="modalEliminarLabel">Confirmar eliminación</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-1">¿Seguro que deseas eliminar la motocicleta?</p>
+          <p class="fw-bold mb-0" id="eliminarMotoNombre" data-testid="eliminar-moto-nombre">-</p>
+          <p class="small text-muted mt-2 mb-0">Esta acción no se puede deshacer.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" style="border-radius:10px;">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmarEliminar" data-testid="btn-confirmar-eliminar" style="border-radius:10px; font-weight:700;">Sí, eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer th:replace="~{fragments/layout :: footer}"></footer>
+  <div th:replace="~{fragments/layout :: scripts}"></div>
+
+  <script>
+    (function() {
+      const tbody = document.getElementById('tablaMotosBody');
+      const alertEl = document.getElementById('adminAlert');
+      const emptyEl = document.getElementById('adminEmpty');
+      const modalEl = document.getElementById('modalMoto');
+      const modal = new bootstrap.Modal(modalEl);
+      const modalEliminarEl = document.getElementById('modalEliminar');
+      const modalEliminar = new bootstrap.Modal(modalEliminarEl);
+      const form = document.getElementById('motoForm');
+      const formAlert = document.getElementById('motoFormAlert');
+      let motosCache = [];
+      let deleteId = null;
+
+      function showAlert(msg, type='success') {
+        alertEl.className = 'alert alert-' + type;
+        alertEl.textContent = msg;
+        alertEl.classList.remove('d-none');
+        setTimeout(() => alertEl.classList.add('d-none'), 4000);
+      }
+      function showFormAlert(msg, type='danger') {
+        formAlert.className = 'alert alert-' + type + ' mt-3 mb-0';
+        formAlert.textContent = msg;
+        formAlert.classList.remove('d-none');
+      }
+      function hideFormAlert() { formAlert.classList.add('d-none'); }
+
+      function render(list) {
+        tbody.innerHTML = '';
+        document.getElementById('adminStatTotal').textContent = list.length;
+        document.getElementById('adminStatStock').textContent = list.reduce((a,b) => a + (Number(b.stock)||0), 0);
+        if (!list.length) { emptyEl.classList.remove('d-none'); return; }
+        emptyEl.classList.add('d-none');
+        tbody.innerHTML = list.map(m => `
+          <tr data-testid="admin-row" data-id="${m.id}">
+            <td>${m.id}</td>
+            <td><span class="fw-semibold">${HENVI.escapeHtml(m.codigo)}</span></td>
+            <td>${HENVI.escapeHtml(m.marca)}</td>
+            <td>${HENVI.escapeHtml(m.modelo)}</td>
+            <td>${HENVI.escapeHtml(m.categoria)}</td>
+            <td>${m.cilindrada}</td>
+            <td class="fw-semibold">${HENVI.PEN(m.precioSoles)}</td>
+            <td>
+              <span class="badge ${Number(m.stock) <= 0 ? 'text-bg-danger' : (Number(m.stock) <= 3 ? 'text-bg-warning' : 'text-bg-success')}" data-testid="admin-stock-badge">${m.stock}</span>
+            </td>
+            <td class="text-nowrap">
+              <button type="button" class="action-btn action-edit btn-edit" data-id="${m.id}" data-testid="btn-editar">Editar</button>
+              <button type="button" class="action-btn action-del btn-delete" data-id="${m.id}" data-testid="btn-eliminar">Eliminar</button>
+            </td>
+          </tr>`).join('');
+      }
+
+      async function cargar() {
+        try {
+          const q = document.getElementById('adminBuscar').value.trim().toLowerCase();
+          const motos = await HENVI.api('/api/motos');
+          motosCache = motos;
+          const filtered = !q ? motos : motos.filter(m =>
+            (m.codigo||'').toLowerCase().includes(q) ||
+            (m.marca||'').toLowerCase().includes(q) ||
+            (m.modelo||'').toLowerCase().includes(q) ||
+            (m.categoria||'').toLowerCase().includes(q)
+          );
+          render(filtered);
+        } catch (e) {
+          showAlert('Error al cargar motocicletas: ' + e.message, 'danger');
+        }
+      }
+
+      function limpiarForm() {
+        form.reset();
+        document.getElementById('motoId').value = '';
+        document.getElementById('motoPreview').src = '/img/moto-ns125.svg';
+        form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+        hideFormAlert();
+      }
+
+      function abrirCrear() {
+        limpiarForm();
+        document.getElementById('modalMotoLabel').textContent = 'Nueva motocicleta';
+        modal.show();
+      }
+
+      function abrirEditar(id) {
+        const m = motosCache.find(x => x.id === id);
+        if (!m) return;
+        limpiarForm();
+        document.getElementById('modalMotoLabel').textContent = 'Editar motocicleta';
+        document.getElementById('motoId').value = m.id;
+        document.getElementById('motoCodigo').value = m.codigo || '';
+        document.getElementById('motoMarca').value = m.marca || '';
+        document.getElementById('motoModelo').value = m.modelo || '';
+        document.getElementById('motoCategoria').value = m.categoria || '';
+        document.getElementById('motoCilindrada').value = m.cilindrada || '';
+        document.getElementById('motoPotencia').value = m.potencia || '';
+        document.getElementById('motoPrecio').value = m.precioSoles || '';
+        document.getElementById('motoStock').value = m.stock ?? 0;
+        document.getElementById('motoColor').value = m.color || '';
+        document.getElementById('motoImagen').value = m.rutaImagen || '';
+        document.getElementById('motoDescripcion').value = m.descripcion || '';
+        document.getElementById('motoPreview').src = m.rutaImagen || '/img/moto-ns125.svg';
+        modal.show();
+      }
+
+      function validarForm() {
+        let ok = true;
+        const required = ['motoCodigo','motoMarca','motoModelo','motoCategoria','motoCilindrada','motoPotencia','motoPrecio','motoStock','motoColor','motoImagen','motoDescripcion'];
+        required.forEach(id => {
+          const el = document.getElementById(id);
+          el.classList.remove('is-invalid');
+          if (!el.value || (el.type === 'number' && el.value === '')) { el.classList.add('is-invalid'); ok = false; }
+        });
+        const precio = Number(document.getElementById('motoPrecio').value);
+        const stock = Number(document.getElementById('motoStock').value);
+        const cc = Number(document.getElementById('motoCilindrada').value);
+        if (precio < 0) { document.getElementById('motoPrecio').classList.add('is-invalid'); ok = false; }
+        if (stock < 0) { document.getElementById('motoStock').classList.add('is-invalid'); ok = false; }
+        if (cc < 50) { document.getElementById('motoCilindrada').classList.add('is-invalid'); ok = false; }
+        return ok;
+      }
+
+      async function guardar() {
+        hideFormAlert();
+        if (!validarForm()) { showFormAlert('Completa correctamente los campos obligatorios.'); return; }
+        const id = document.getElementById('motoId').value;
+        const payload = {
+          codigo: document.getElementById('motoCodigo').value.trim(),
+          marca: document.getElementById('motoMarca').value,
+          modelo: document.getElementById('motoModelo').value.trim(),
+          categoria: document.getElementById('motoCategoria').value,
+          cilindrada: Number(document.getElementById('motoCilindrada').value),
+          potencia: document.getElementById('motoPotencia').value.trim(),
+          precioSoles: Number(document.getElementById('motoPrecio').value),
+          stock: Number(document.getElementById('motoStock').value),
+          color: document.getElementById('motoColor').value.trim(),
+          rutaImagen: document.getElementById('motoImagen').value.trim(),
+          descripcion: document.getElementById('motoDescripcion').value.trim()
+        };
+        const btn = document.getElementById('btnGuardarMoto');
+        btn.disabled = true;
+        try {
+          if (id) {
+            await HENVI.api('/api/motos/' + id, { method: 'PUT', body: JSON.stringify(payload) });
+            showAlert('Motocicleta actualizada correctamente.');
+          } else {
+            await HENVI.api('/api/motos', { method: 'POST', body: JSON.stringify(payload) });
+            showAlert('Motocicleta creada correctamente.');
+          }
+          modal.hide();
+          await cargar();
+        } catch (e) {
+          let msg = e.message || 'No se pudo guardar.';
+          if (e.data && e.data.errors) msg = Object.values(e.data.errors).join(' ');
+          showFormAlert(msg, 'danger');
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function confirmarEliminar() {
+        if (!deleteId) return;
+        const btn = document.getElementById('btnConfirmarEliminar');
+        btn.disabled = true;
+        try {
+          await HENVI.api('/api/motos/' + deleteId, { method: 'DELETE' });
+          modalEliminar.hide();
+          showAlert('Motocicleta eliminada correctamente.');
+          await cargar();
+        } catch (e) {
+          showAlert('No se pudo eliminar: ' + e.message, 'danger');
+        } finally {
+          btn.disabled = false;
+          deleteId = null;
+        }
+      }
+
+      document.getElementById('btnNuevaMoto').addEventListener('click', abrirCrear);
+      document.getElementById('btnGuardarMoto').addEventListener('click', guardar);
+      document.getElementById('btnAdminRefrescar').addEventListener('click', cargar);
+      document.getElementById('adminBuscar').addEventListener('input', () => {
+        const q = document.getElementById('adminBuscar').value.trim().toLowerCase();
+        const filtered = !q ? motosCache : motosCache.filter(m =>
+          (m.codigo||'').toLowerCase().includes(q) || (m.marca||'').toLowerCase().includes(q) ||
+          (m.modelo||'').toLowerCase().includes(q) || (m.categoria||'').toLowerCase().includes(q));
+        render(filtered);
+      });
+      document.getElementById('motoImagen').addEventListener('input', (e) => {
+        const v = e.target.value.trim();
+        if (v) document.getElementById('motoPreview').src = v;
+      });
+
+      tbody.addEventListener('click', (e) => {
+        const edit = e.target.closest('.btn-edit');
+        const del = e.target.closest('.btn-delete');
+        if (edit) abrirEditar(Number(edit.dataset.id));
+        if (del) {
+          const id = Number(del.dataset.id);
+          const m = motosCache.find(x => x.id === id);
+          deleteId = id;
+          document.getElementById('eliminarMotoNombre').textContent = m ? (m.marca + ' ' + m.modelo + ' (' + m.codigo + ')') : ('ID ' + id);
+          modalEliminar.show();
+        }
+      });
+      document.getElementById('btnConfirmarEliminar').addEventListener('click', confirmarEliminar);
+
+      cargar();
+    })();
+  </script>
+</body>
+</html>

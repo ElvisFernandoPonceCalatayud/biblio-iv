@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Henvi del Sur | Catálogo de Motocicletas Bajaj Pulsar y Polux en Juliaca')}"></head>
+<body>
+  <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+  <!-- HERO -->
+  <section class="hero" id="heroSection" data-testid="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="kicker" id="heroKicker" data-testid="hero-kicker">Grupo Henvi del Sur E.I.R.L. &bull; Juliaca, Puno</span>
+          <h1 id="heroTitle" data-testid="hero-title">Tu próxima motocicleta <span class="text-accent">Bajaj Pulsar</span> o <span class="text-accent">Polux</span> está aquí</h1>
+          <p class="lead" id="heroSubtitle" data-testid="hero-subtitle">Catálogo completo, precios claros y atención directa en Jr. Enrique Meiggs 105, Juliaca. Compara modelos, elige tu moto y solicita tu cotización en minutos.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#catalogo" class="btn btn-primary-henvi btn-lg" id="heroBtnCatalogo" data-testid="hero-btn-catalogo">Explorar catálogo</a>
+            <a th:href="@{/cotizar}" class="btn btn-outline-henvi btn-lg" id="heroBtnCotizar" data-testid="hero-btn-cotizar">Solicitar cotización</a>
+          </div>
+          <div class="hero-stats" id="heroStats">
+            <div class="hero-stat"><span class="num" id="statModelos">10+</span><span class="lbl">Modelos disponibles</span></div>
+            <div class="hero-stat"><span class="num">2</span><span class="lbl">Marcas especializadas</span></div>
+            <div class="hero-stat"><span class="num">100%</span><span class="lbl">Atención en Juliaca</span></div>
+          </div>
+        </div>
+        <div class="col-lg-5 hero-visual">
+          <img th:src="@{/img/moto-ns200.svg}" alt="Motocicleta Bajaj Pulsar NS200 destacada - Henvi del Sur" class="img-fluid" id="heroImage" data-testid="hero-image">
+          <div class="hero-badge-float" id="heroBadge">
+            <span>Desde S/ 5,990</span>
+            Modelos Polux y Bajaj Pulsar
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar" id="trustBar" data-testid="trust-bar">
+    <div class="container">
+      <div class="row g-2">
+        <div class="col-6 col-lg-3">
+          <div class="trust-item"><div class="trust-icon">&#10003;</div><div><h6>Marcas originales</h6><p>Bajaj Pulsar y Polux</p></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="trust-item"><div class="trust-icon">S/</div><div><h6>Precios claros</h6><p>Cotización con IGV detallado</p></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="trust-item"><div class="trust-icon">&#9906;</div><div><h6>En Juliaca</h6><p>Jr. Enrique Meiggs 105</p></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="trust-item"><div class="trust-icon">&#9990;</div><div><h6>Atención directa</h6><p>Asesoría personalizada</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATALOGO -->
+  <section class="section-pad section-soft" id="catalogo" data-testid="catalogo-section">
+    <div class="container">
+      <div class="row align-items-end mb-2">
+        <div class="col-lg-8">
+          <div class="title-accent"></div>
+          <h2 class="section-title" id="catalogoTitle">Catálogo de motocicletas</h2>
+          <p class="section-sub" id="catalogoSubtitle">Encuentra la moto ideal entre nuestra selección exclusiva de <strong>Bajaj Pulsar</strong> y <strong>Polux</strong>. Filtra por marca, categoría o precio.</p>
+        </div>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="filter-card" id="filterCard" data-testid="filter-card">
+        <div class="row g-3 align-items-end">
+          <div class="col-lg-4 col-md-6">
+            <label for="filtroTexto" class="form-label">Buscar</label>
+            <input type="text" class="form-control" id="filtroTexto" name="filtroTexto" placeholder="Modelo, código o descripción..." data-testid="filtro-texto">
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <label for="filtroMarca" class="form-label">Marca</label>
+            <select class="form-select" id="filtroMarca" name="filtroMarca" data-testid="filtro-marca">
+              <option value="">Todas las marcas</option>
+              <option value="Bajaj Pulsar">Bajaj Pulsar</option>
+              <option value="Polux">Polux</option>
+            </select>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <label for="filtroCategoria" class="form-label">Categoría</label>
+            <select class="form-select" id="filtroCategoria" name="filtroCategoria" data-testid="filtro-categoria">
+              <option value="">Todas</option>
+              <option value="Urbana">Urbana</option>
+              <option value="Deportiva">Deportiva</option>
+              <option value="Utilitaria">Utilitaria</option>
+              <option value="Doble propósito">Doble propósito</option>
+            </select>
+          </div>
+          <div class="col-lg-2 col-md-3 col-6">
+            <label for="filtroMinPrecio" class="form-label">Precio mín. (S/)</label>
+            <input type="number" class="form-control" id="filtroMinPrecio" name="filtroMinPrecio" placeholder="0" min="0" data-testid="filtro-min-precio">
+          </div>
+          <div class="col-lg-2 col-md-3 col-6">
+            <label for="filtroMaxPrecio" class="form-label">Precio máx. (S/)</label>
+            <input type="number" class="form-control" id="filtroMaxPrecio" name="filtroMaxPrecio" placeholder="20000" min="0" data-testid="filtro-max-precio">
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <label for="filtroOrden" class="form-label">Ordenar por</label>
+            <select class="form-select" id="filtroOrden" name="filtroOrden" data-testid="filtro-orden">
+              <option value="">Recomendados</option>
+              <option value="precioAsc">Precio: menor a mayor</option>
+              <option value="precioDesc">Precio: mayor a menor</option>
+              <option value="cilindradaDesc">Mayor cilindrada</option>
+              <option value="nombreAsc">Nombre (A-Z)</option>
+            </select>
+          </div>
+          <div class="col-lg-3 col-md-6 d-flex gap-2">
+            <button type="button" class="btn btn-primary-henvi flex-fill" id="btnAplicarFiltros" data-testid="btn-aplicar-filtros">Aplicar filtros</button>
+            <button type="button" class="btn btn-outline-secondary flex-fill" id="btnLimpiarFiltros" data-testid="btn-limpiar-filtros" style="border-radius:10px; font-weight:600;">Limpiar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <div class="results-count" id="resultsCount" data-testid="results-count">Mostrando <span id="resultsCountNum">0</span> motocicletas</div>
+        <div class="text-muted small">Precios referenciales en soles (S/). Stock sujeto a disponibilidad.</div>
+      </div>
+
+      <!-- GRID -->
+      <div class="row g-4" id="motosGrid" data-testid="motos-grid">
+        <!-- Cards renderizadas por JS -->
+      </div>
+      <div id="motosEmpty" class="empty-state mt-3" style="display:none;" data-testid="motos-empty">
+        <div class="icon">&#128269;</div>
+        <h5 class="fw-bold" style="color:var(--henvi-dark);">No se encontraron motocicletas</h5>
+        <p class="mb-0">Prueba ajustando los filtros o limpiando la búsqueda.</p>
+      </div>
+      <div id="motosLoading" class="text-center py-5" data-testid="motos-loading">
+        <div class="spinner-border text-primary" role="status" aria-label="Cargando"></div>
+        <p class="mt-2 text-muted">Cargando catálogo...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="py-5" style="background: linear-gradient(90deg, var(--henvi-dark), #163a63); color:#fff;">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+          <h3 class="fw-bold mb-1">¿Listo para cotizar tu próxima moto?</h3>
+          <p class="mb-0" style="color:#c7d9ef;">Arma tu cotización con las motocicletas que te interesan y recibe el detalle con IGV incluido.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a th:href="@{/cotizar}" class="btn btn-primary-henvi btn-lg" id="ctaCotizarBottom" data-testid="cta-cotizar-bottom">Ir al cotizador</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer th:replace="~{fragments/layout :: footer}"></footer>
+  <div th:replace="~{fragments/layout :: scripts}"></div>
+
+  <script>
+    (function() {
+      const grid = document.getElementById('motosGrid');
+      const empty = document.getElementById('motosEmpty');
+      const loading = document.getElementById('motosLoading');
+      const countNum = document.getElementById('resultsCountNum');
+      const filtroTexto = document.getElementById('filtroTexto');
+      const filtroMarca = document.getElementById('filtroMarca');
+      const filtroCategoria = document.getElementById('filtroCategoria');
+      const filtroMin = document.getElementById('filtroMinPrecio');
+      const filtroMax = document.getElementById('filtroMaxPrecio');
+      const filtroOrden = document.getElementById('filtroOrden');
+      const btnAplicar = document.getElementById('btnAplicarFiltros');
+      const btnLimpiar = document.getElementById('btnLimpiarFiltros');
+
+      // Prefill marca from query param
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('marca')) filtroMarca.value = params.get('marca');
+
+      function stockBadge(stock) {
+        if (stock <= 0) return '<span class="badge-stock no-stock" data-testid="badge-stock">Agotado</span>';
+        if (stock <= 3) return '<span class="badge-stock low-stock" data-testid="badge-stock">Últimas ' + stock + ' und.</span>';
+        return '<span class="badge-stock in-stock" data-testid="badge-stock">Stock disponible</span>';
+      }
+
+      function card(m) {
+        const nombre = HENVI.escapeHtml(m.marca + ' ' + m.modelo);
+        const img = HENVI.escapeHtml(m.rutaImagen || '');
+        const cat = HENVI.escapeHtml(m.categoria || '');
+        const marca = HENVI.escapeHtml(m.marca || '');
+        const cc = HENVI.escapeHtml(String(m.cilindrada || ''));
+        const pot = HENVI.escapeHtml(m.potencia || '');
+        const precio = HENVI.PEN(m.precioSoles);
+        const id = Number(m.id);
+        return `
+        <div class="col-12 col-md-6 col-xl-4" data-testid="moto-card" data-moto-id="${id}">
+          <article class="moto-card" id="moto-card-${id}">
+            <div class="moto-card-img">
+              <span class="badge-marca" data-testid="moto-marca">${marca}</span>
+              ${stockBadge(Number(m.stock))}
+              <img src="${img}" alt="Motocicleta ${nombre} - Henvi del Sur Juliaca" loading="lazy" data-testid="moto-imagen">
+            </div>
+            <div class="moto-card-body">
+              <div class="moto-card-cat" data-testid="moto-categoria">${cat}</div>
+              <h3 class="moto-card-title" data-testid="moto-nombre">${nombre}</h3>
+              <div class="moto-card-specs">
+                <span class="spec-pill" data-testid="moto-cilindrada">${cc} cc</span>
+                <span class="spec-pill" data-testid="moto-potencia">${pot}</span>
+              </div>
+              <div class="moto-card-price">
+                <div>
+                  <span class="price-label">Precio referencial</span>
+                  <div class="price-value" data-testid="moto-precio">${precio}</div>
+                </div>
+                <a href="/moto/${id}" class="btn-ver" id="btn-ver-${id}" data-testid="btn-ver-detalle">Ver detalle</a>
+              </div>
+            </div>
+          </article>
+        </div>`;
+      }
+
+      async function cargar() {
+        loading.style.display = 'block';
+        empty.style.display = 'none';
+        grid.innerHTML = '';
+        const q = new URLSearchParams();
+        const texto = filtroTexto.value.trim();
+        const marca = filtroMarca.value;
+        const cat = filtroCategoria.value;
+        const min = filtroMinPrecio.value;
+        const max = filtroMaxPrecio.value;
+        const orden = filtroOrden.value;
+        if (texto) q.set('q', texto);
+        if (marca) q.set('marca', marca);
+        if (cat) q.set('categoria', cat);
+        if (min) q.set('minPrecio', min);
+        if (max) q.set('maxPrecio', max);
+        if (orden) q.set('orden', orden);
+        try {
+          const motos = await HENVI.api('/api/motos' + (q.toString() ? '?' + q.toString() : ''));
+          loading.style.display = 'none';
+          countNum.textContent = motos.length;
+          document.getElementById('statModelos').textContent = motos.length > 0 ? motos.length + '+' : '0';
+          if (!motos.length) { empty.style.display = 'block'; return; }
+          grid.innerHTML = motos.map(card).join('');
+        } catch (e) {
+          loading.style.display = 'none';
+          grid.innerHTML = '<div class="col-12"><div class="alert alert-danger">No se pudo cargar el catálogo. ' + HENVI.escapeHtml(e.message) + '</div></div>';
+        }
+      }
+
+      btnAplicar.addEventListener('click', cargar);
+      btnLimpiar.addEventListener('click', () => {
+        filtroTexto.value = ''; filtroMarca.value = ''; filtroCategoria.value = '';
+        filtroMinPrecio.value = ''; filtroMaxPrecio.value = ''; filtroOrden.value = '';
+        cargar();
+      });
+      filtroTexto.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); cargar(); } });
+      [filtroMarca, filtroCategoria, filtroOrden].forEach(el => el.addEventListener('change', cargar));
+
+      cargar();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cotizar motocicleta | Henvi del Sur')}"></head>
+<body>
+  <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+  <section class="page-hero" id="cotizarHero" data-testid="cotizar-hero">
+    <div class="container">
+      <h1 id="cotizarTitle" data-testid="cotizar-title">Cotiza tu motocicleta</h1>
+      <p id="cotizarSubtitle">Arma tu cotización con modelos Bajaj Pulsar y Polux. Calculamos subtotal, IGV (18%) y total automáticamente.</p>
+    </div>
+  </section>
+
+  <main class="section-pad section-soft" id="cotizarMain" data-testid="cotizar-main">
+    <div class="container">
+      <div class="row g-4">
+        <!-- CARRITO / DETALLE -->
+        <div class="col-lg-7">
+          <div class="card-panel mb-4" id="cartPanel" data-testid="cart-panel">
+            <div class="card-panel-title">
+              <span>Motocicletas en tu cotización</span>
+              <span class="badge text-bg-primary ms-auto" id="cartItemsCount" data-testid="cart-items-count">0 ítems</span>
+            </div>
+            <div id="cartItems" data-testid="cart-items">
+              <!-- items renderizados por JS -->
+            </div>
+            <div id="cartEmpty" class="cart-empty" data-testid="cart-empty" style="display:none;">
+              <div style="font-size:2.5rem; line-height:1; margin-bottom:.5rem;">&#128757;</div>
+              <h5 class="fw-bold" style="color:var(--henvi-dark);">Tu cotización está vacía</h5>
+              <p class="mb-3">Explora el catálogo y agrega la motocicleta que te interesa.</p>
+              <a th:href="@{/#catalogo}" class="btn btn-primary-henvi" id="btnIrCatalogoDesdeCarrito" data-testid="btn-ir-catalogo">Ir al catálogo</a>
+            </div>
+
+            <div id="cartSummary" data-testid="cart-summary" style="display:none;">
+              <hr class="my-3">
+              <div class="cart-summary-line"><span>Subtotal</span><strong id="cartSubtotal" data-testid="cart-subtotal">S/ 0.00</strong></div>
+              <div class="cart-summary-line"><span>IGV (18%)</span><strong id="cartIgv" data-testid="cart-igv">S/ 0.00</strong></div>
+              <div class="cart-summary-line total"><span>Total</span><span class="val" id="cartTotal" data-testid="cart-total">S/ 0.00</span></div>
+              <p class="small text-muted mt-2 mb-0">* Cotización referencial. El stock se valida al confirmar.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="col-lg-5">
+          <div class="card-panel" id="formPanel" data-testid="form-panel">
+            <div class="card-panel-title">Datos del cliente</div>
+            <form id="cotizacionForm" name="cotizacionForm" novalidate data-testid="cotizacion-form">
+              <div class="mb-3">
+                <label class="form-label d-block">Tipo de documento <span class="text-danger">*</span></label>
+                <div class="d-flex gap-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="tipoDocumento" id="tipoDni" value="DNI" checked data-testid="tipo-dni">
+                    <label class="form-check-label" for="tipoDni">DNI</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="tipoDocumento" id="tipoRuc" value="RUC" data-testid="tipo-ruc">
+                    <label class="form-check-label" for="tipoRuc">RUC</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="numeroDocumento" class="form-label">Número de documento <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="numeroDocumento" name="numeroDocumento" placeholder="8 dígitos para DNI" maxlength="11" required data-testid="numero-documento">
+                <div class="invalid-feedback" id="errorNumeroDocumento">Ingrese un número de documento válido.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="nombreCliente" class="form-label">Nombres y apellidos / Razón social <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="nombreCliente" name="nombreCliente" placeholder="Ej: Juan Pérez Quispe" required minlength="3" data-testid="nombre-cliente">
+                <div class="invalid-feedback">Ingrese el nombre (mínimo 3 caracteres).</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="telefonoCliente" class="form-label">Teléfono / Celular <span class="text-danger">*</span></label>
+                <input type="tel" class="form-control" id="telefonoCliente" name="telefonoCliente" placeholder="9 dígitos" maxlength="9" required data-testid="telefono-cliente">
+                <div class="invalid-feedback">Ingrese un teléfono de 9 dígitos.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="correoCliente" class="form-label">Correo electrónico <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" id="correoCliente" name="correoCliente" placeholder="correo@ejemplo.com" required data-testid="correo-cliente">
+                <div class="invalid-feedback">Ingrese un correo válido.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="distritoCliente" class="form-label">Distrito / Zona <span class="text-danger">*</span></label>
+                <select class="form-select" id="distritoCliente" name="distritoCliente" required data-testid="distrito-cliente">
+                  <option value="">Seleccione una zona</option>
+                  <option value="Juliaca">Juliaca</option>
+                  <option value="San Miguel">San Miguel</option>
+                  <option value="Santa Catalina">Santa Catalina</option>
+                  <option value="Puno">Puno</option>
+                  <option value="Huancané">Huancané</option>
+                  <option value="Azángaro">Azángaro</option>
+                  <option value="Ayaviri">Ayaviri</option>
+                  <option value="Ilave">Ilave</option>
+                  <option value="Otro">Otro</option>
+                </select>
+                <div class="invalid-feedback">Seleccione un distrito/zona.</div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label d-block">Forma de pago <span class="text-danger">*</span></label>
+                <div class="d-flex gap-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="formaPago" id="pagoContado" value="Contado" checked data-testid="pago-contado">
+                    <label class="form-check-label" for="pagoContado">Contado</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="formaPago" id="pagoFinanciamiento" value="Financiamiento" data-testid="pago-financiamiento">
+                    <label class="form-check-label" for="pagoFinanciamiento">Financiamiento</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="aceptaTerminos" name="aceptaTerminos" required data-testid="acepta-terminos">
+                  <label class="form-check-label" for="aceptaTerminos">Acepto los términos y condiciones y el tratamiento de mis datos para la cotización. <span class="text-danger">*</span></label>
+                  <div class="invalid-feedback">Debe aceptar los términos y condiciones.</div>
+                </div>
+              </div>
+
+              <div id="formAlert" class="alert d-none" role="alert" data-testid="form-alert"></div>
+
+              <button type="submit" class="btn btn-primary-henvi w-100 btn-lg" id="btnEnviarCotizacion" data-testid="btn-enviar-cotizacion">
+                <span id="btnEnviarText">Confirmar cotización</span>
+                <span id="btnEnviarSpinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal confirmación -->
+  <div class="modal fade" id="modalConfirmacion" tabindex="-1" aria-labelledby="modalConfirmacionLabel" aria-hidden="true" data-testid="modal-confirmacion">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:18px; overflow:hidden;">
+        <div class="modal-header" style="background:var(--henvi-dark); color:#fff;">
+          <h5 class="modal-title fw-bold" id="modalConfirmacionLabel">¡Cotización registrada!</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="text-center mb-3">
+            <div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;color:#166534;display:inline-flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;">&#10003;</div>
+          </div>
+          <p class="text-center text-muted mb-3">Tu solicitud fue registrada correctamente. Un asesor de Henvi del Sur te contactará pronto.</p>
+          <div class="bg-light rounded-3 p-3">
+            <div class="d-flex justify-content-between mb-1"><span class="text-muted">N° Cotización:</span><strong id="confNumero" data-testid="conf-numero">-</strong></div>
+            <div class="d-flex justify-content-between mb-1"><span class="text-muted">Cliente:</span><strong id="confCliente" data-testid="conf-cliente">-</strong></div>
+            <div class="d-flex justify-content-between"><span class="text-muted">Total:</span><strong class="text-primary" id="confTotal" data-testid="conf-total">S/ 0.00</strong></div>
+          </div>
+        </div>
+        <div class="modal-footer" style="border-top:1px solid #eef2f6;">
+          <a th:href="@{/}" class="btn btn-outline-secondary" style="border-radius:10px;">Volver al catálogo</a>
+          <button type="button" class="btn btn-primary-henvi" data-bs-dismiss="modal" id="btnNuevaCotizacion" data-testid="btn-nueva-cotizacion">Nueva cotización</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer th:replace="~{fragments/layout :: footer}"></footer>
+  <div th:replace="~{fragments/layout :: scripts}"></div>
+
+  <script>
+    (function() {
+      const itemsEl = document.getElementById('cartItems');
+      const emptyEl = document.getElementById('cartEmpty');
+      const summaryEl = document.getElementById('cartSummary');
+      const countEl = document.getElementById('cartItemsCount');
+      const form = document.getElementById('cotizacionForm');
+      const alertEl = document.getElementById('formAlert');
+
+      function renderCart() {
+        const cart = HENVI.getCart();
+        countEl.textContent = cart.length + (cart.length === 1 ? ' ítem' : ' ítems');
+        if (cart.length === 0) {
+          itemsEl.innerHTML = '';
+          emptyEl.style.display = 'block';
+          summaryEl.style.display = 'none';
+          return;
+        }
+        emptyEl.style.display = 'none';
+        summaryEl.style.display = 'block';
+        itemsEl.innerHTML = cart.map(it => {
+          const nombre = HENVI.escapeHtml(it.marca + ' ' + it.modelo);
+          const img = HENVI.escapeHtml(it.imagen || '');
+          const color = HENVI.escapeHtml(it.color || '');
+          const precio = HENVI.PEN(it.precio);
+          const lineTotal = HENVI.PEN(it.precio * it.cantidad);
+          return `
+            <div class="cart-item" data-testid="cart-item" data-id="${it.id}">
+              <img src="${img}" alt="${nombre}" class="cart-item-img">
+              <div class="flex-grow-1">
+                <div class="cart-item-name" data-testid="cart-item-name">${nombre}</div>
+                <div class="cart-item-meta">Color: ${color} &bull; ${precio} c/u</div>
+                <div class="mt-2 d-flex align-items-center gap-2 flex-wrap">
+                  <div class="qty-control" data-testid="qty-control">
+                    <button type="button" class="btn-qty-minus" data-action="minus" data-id="${it.id}" aria-label="Disminuir" data-testid="qty-minus">-</button>
+                    <input type="number" min="1" max="99" value="${it.cantidad}" class="qty-input" data-id="${it.id}" data-testid="qty-input" aria-label="Cantidad">
+                    <button type="button" class="btn-qty-plus" data-action="plus" data-id="${it.id}" aria-label="Aumentar" data-testid="qty-plus">+</button>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-outline-danger btn-remove-item" data-id="${it.id}" data-testid="btn-remove-item" style="border-radius:8px;">Quitar</button>
+                </div>
+              </div>
+              <div class="cart-item-price text-end" data-testid="cart-item-line-total">${lineTotal}</div>
+            </div>`;
+        }).join('');
+
+        const subtotal = cart.reduce((a, b) => a + (Number(b.precio) * Number(b.cantidad)), 0);
+        const igv = subtotal * 0.18;
+        const total = subtotal + igv;
+        document.getElementById('cartSubtotal').textContent = HENVI.PEN(subtotal);
+        document.getElementById('cartIgv').textContent = HENVI.PEN(igv);
+        document.getElementById('cartTotal').textContent = HENVI.PEN(total);
+      }
+
+      itemsEl.addEventListener('click', (e) => {
+        const minus = e.target.closest('.btn-qty-minus');
+        const plus = e.target.closest('.btn-qty-plus');
+        const remove = e.target.closest('.btn-remove-item');
+        if (minus) {
+          const id = Number(minus.dataset.id);
+          const cart = HENVI.getCart();
+          const it = cart.find(x => x.id === id);
+          if (it) { HENVI.updateQty(id, Math.max(1, it.cantidad - 1)); renderCart(); }
+        }
+        if (plus) {
+          const id = Number(plus.dataset.id);
+          const cart = HENVI.getCart();
+          const it = cart.find(x => x.id === id);
+          if (it) { HENVI.updateQty(id, it.cantidad + 1); renderCart(); }
+        }
+        if (remove) {
+          HENVI.removeFromCart(Number(remove.dataset.id));
+          renderCart();
+        }
+      });
+
+      itemsEl.addEventListener('change', (e) => {
+        const input = e.target.closest('.qty-input');
+        if (input) { HENVI.updateQty(Number(input.dataset.id), input.value); renderCart(); }
+      });
+
+      // documento validation behavior
+      const tipoRadios = document.querySelectorAll('input[name="tipoDocumento"]');
+      const docInput = document.getElementById('numeroDocumento');
+      function syncDocRules() {
+        const tipo = document.querySelector('input[name="tipoDocumento"]:checked').value;
+        if (tipo === 'DNI') { docInput.maxLength = 8; docInput.placeholder = '8 dígitos para DNI'; }
+        else { docInput.maxLength = 11; docInput.placeholder = '11 dígitos para RUC'; }
+        docInput.value = docInput.value.replace(/\D/g, '').slice(0, docInput.maxLength);
+      }
+      tipoRadios.forEach(r => r.addEventListener('change', syncDocRules));
+      docInput.addEventListener('input', () => { docInput.value = docInput.value.replace(/\D/g, '').slice(0, docInput.maxLength); });
+      document.getElementById('telefonoCliente').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0,9); });
+      syncDocRules();
+
+      function showAlert(msg, type) {
+        alertEl.className = 'alert alert-' + type;
+        alertEl.textContent = msg;
+        alertEl.classList.remove('d-none');
+      }
+      function hideAlert() { alertEl.classList.add('d-none'); }
+
+      function validate() {
+        let ok = true;
+        const tipo = document.querySelector('input[name="tipoDocumento"]:checked').value;
+        const num = docInput.value.trim();
+        const nombre = document.getElementById('nombreCliente');
+        const tel = document.getElementById('telefonoCliente');
+        const correo = document.getElementById('correoCliente');
+        const distrito = document.getElementById('distritoCliente');
+        const terminos = document.getElementById('aceptaTerminos');
+
+        // reset
+        [docInput, nombre, tel, correo, distrito, terminos].forEach(el => el.classList.remove('is-invalid'));
+
+        if (tipo === 'DNI' && !/^\d{8}$/.test(num)) { docInput.classList.add('is-invalid'); document.getElementById('errorNumeroDocumento').textContent = 'El DNI debe tener 8 dígitos.'; ok = false; }
+        else if (tipo === 'RUC' && !/^\d{11}$/.test(num)) { docInput.classList.add('is-invalid'); document.getElementById('errorNumeroDocumento').textContent = 'El RUC debe tener 11 dígitos.'; ok = false; }
+        if (nombre.value.trim().length < 3) { nombre.classList.add('is-invalid'); ok = false; }
+        if (!/^\d{9}$/.test(tel.value.trim())) { tel.classList.add('is-invalid'); ok = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.value.trim())) { correo.classList.add('is-invalid'); ok = false; }
+        if (!distrito.value) { distrito.classList.add('is-invalid'); ok = false; }
+        if (!terminos.checked) { terminos.classList.add('is-invalid'); ok = false; }
+        return ok;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAlert();
+        const cart = HENVI.getCart();
+        if (cart.length === 0) { showAlert('Agrega al menos una motocicleta a la cotización antes de continuar.', 'warning'); return; }
+        if (!validate()) { showAlert('Revisa los campos marcados para continuar.', 'danger'); return; }
+
+        const payload = {
+          tipoDocumento: document.querySelector('input[name="tipoDocumento"]:checked').value,
+          numeroDocumento: document.getElementById('numeroDocumento').value.trim(),
+          nombreCliente: document.getElementById('nombreCliente').value.trim(),
+          telefono: document.getElementById('telefonoCliente').value.trim(),
+          correo: document.getElementById('correoCliente').value.trim(),
+          distrito: document.getElementById('distritoCliente').value,
+          formaPago: document.querySelector('input[name="formaPago"]:checked').value,
+          aceptaTerminos: document.getElementById('aceptaTerminos').checked,
+          detalles: cart.map(x => ({ motoId: x.id, cantidad: x.cantidad }))
+        };
+
+        const btn = document.getElementById('btnEnviarCotizacion');
+        const spinner = document.getElementById('btnEnviarSpinner');
+        const btnText = document.getElementById('btnEnviarText');
+        btn.disabled = true; spinner.classList.remove('d-none'); btnText.textContent = 'Registrando...';
+        try {
+          const resp = await HENVI.api('/api/cotizaciones', { method: 'POST', body: JSON.stringify(payload) });
+          HENVI.clearCart();
+          renderCart();
+          form.reset();
+          syncDocRules();
+          document.getElementById('confNumero').textContent = 'COT-' + String(resp.id).padStart(6, '0');
+          document.getElementById('confCliente').textContent = resp.nombreCliente || payload.nombreCliente;
+          document.getElementById('confTotal').textContent = HENVI.PEN(resp.total);
+          const modal = new bootstrap.Modal(document.getElementById('modalConfirmacion'));
+          modal.show();
+        } catch (err) {
+          let msg = err.message || 'No se pudo registrar la cotización.';
+          if (err.data && err.data.errors) {
+            const list = Object.values(err.data.errors).join(' ');
+            msg = list || msg;
+          }
+          showAlert(msg, 'danger');
+        } finally {
+          btn.disabled = false; spinner.classList.add('d-none'); btnText.textContent = 'Confirmar cotización';
+        }
+      });
+
+      document.getElementById('btnNuevaCotizacion').addEventListener('click', () => { hideAlert(); });
+
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
