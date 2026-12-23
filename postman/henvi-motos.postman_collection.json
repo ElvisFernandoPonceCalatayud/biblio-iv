@@ -1,0 +1,380 @@
+{
+  "info": {
+    "_postman_id": "d9f6f8b1-6c2d-4c4e-9b3a-2f7a1d0e5c11",
+    "name": "Henvi Motos - API Semana 06",
+    "description": "Colección de automatización de pruebas de integración REST para Henvi del Sur (motos Bajaj Pulsar y Polux). Flujo encadenado con aserciones de status, campos JSON y tiempos de respuesta.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "motoId", "value": "" },
+    { "key": "codigoMoto", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Listar motos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/motos",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "motos"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code es 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Respuesta es una lista no vacía', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json).to.be.an('array');",
+              "    pm.expect(json.length).to.be.above(0);",
+              "});",
+              "",
+              "pm.test('Primer elemento tiene campos esperados', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json[0]).to.have.property('id');",
+              "    pm.expect(json[0]).to.have.property('marca');",
+              "    pm.expect(json[0]).to.have.property('modelo');",
+              "});",
+              "",
+              "pm.test('Tiempo de respuesta menor a 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Obtener moto existente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/motos/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "motos", "1"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code es 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Retorna la moto con id 1', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.id).to.eql(1);",
+              "    pm.expect(json).to.have.property('marca');",
+              "    pm.expect(json).to.have.property('precio');",
+              "});",
+              "",
+              "pm.test('Tiempo de respuesta menor a 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Obtener moto inexistente (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/motos/999999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "motos", "999999"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code es 404', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test('Error JSON contiene status y message', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.status).to.eql(404);",
+              "    pm.expect(json).to.have.property('message');",
+              "    pm.expect(json).to.have.property('path');",
+              "});",
+              "",
+              "pm.test('Tiempo de respuesta menor a 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Crear moto válida",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"PM-{{codigoMoto}}\",\n  \"marca\": \"Bajaj Pulsar\",\n  \"modelo\": \"NS200 Test\",\n  \"categoria\": \"Deportiva\",\n  \"precio\": 14990.00,\n  \"stock\": 5,\n  \"imagenUrl\": \"https://example.com/ns200.jpg\",\n  \"descripcion\": \"Moto creada por automatización Postman/Newman\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/motos",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "motos"]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.environment.set('codigoMoto', 'AUTO-' + Date.now());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code es 201', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test('Respuesta contiene id y datos creados', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.id).to.be.a('number');",
+              "    pm.expect(json.marca).to.eql('Bajaj Pulsar');",
+              "    pm.expect(json.modelo).to.eql('NS200 Test');",
+              "    pm.expect(json.precio).to.eql(14990.0);",
+              "    pm.environment.set('motoId', json.id);",
+              "});",
+              "",
+              "pm.test('Tiempo de respuesta menor a 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Actualizar moto creada",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"PM-{{codigoMoto}}\",\n  \"marca\": \"Bajaj Pulsar\",\n  \"modelo\": \"NS200 Test\",\n  \"categoria\": \"Deportiva\",\n  \"precio\": 15500.00,\n  \"stock\": 8,\n  \"imagenUrl\": \"https://example.com/ns200.jpg\",\n  \"descripcion\": \"Moto actualizada por automatización\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/motos/{{motoId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "motos", "{{motoId}}"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code es 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Precio y stock actualizados', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.id).to.eql(Number(pm.environment.get('motoId')));",
+              "    pm.expect(json.precio).to.eql(15500.0);",
+              "    pm.expect(json.stock).to.eql(8);",
+              "});",
+              "",
+              "pm.test('Tiempo de respuesta menor a 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Crear cotización válida (IGV 18%)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Juan Perez\",\n  \"tipoDocumento\": \"DNI\",\n  \"numeroDocumento\": \"12345678\",\n  \"telefono\": \"987654321\",\n  \"correo\": \"juan.perez@mail.com\",\n  \"direccion\": \"Jr. Lima 123, Juliaca\",\n  \"motoId\": {{motoId}},\n  \"cantidad\": 2,\n  \"metodoPago\": \"Contado\",\n  \"plazoMeses\": 1,\n  \"observaciones\": \"Cotización automatizada Newman\",\n  \"aceptaContacto\": true,\n  \"aceptaTerminos\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/cotizaciones",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "cotizaciones"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code es 201', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test('Cotización calcula IGV 18% y total correctamente', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.id).to.be.a('number');",
+              "    pm.expect(json.subtotal).to.eql(31000.0);",
+              "    pm.expect(json.igv).to.eql(5580.0);",
+              "    pm.expect(json.total).to.eql(36580.0);",
+              "    pm.expect(json.motoId).to.eql(Number(pm.environment.get('motoId')));",
+              "});",
+              "",
+              "pm.test('Tiempo de respuesta menor a 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Crear cotización inválida (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Juan Perez\",\n  \"tipoDocumento\": \"DNI\",\n  \"numeroDocumento\": \"123\",\n  \"telefono\": \"987654321\",\n  \"correo\": \"juan.perez@mail.com\",\n  \"direccion\": \"Jr. Lima 123, Juliaca\",\n  \"motoId\": {{motoId}},\n  \"cantidad\": 1,\n  \"metodoPago\": \"Contado\",\n  \"plazoMeses\": 1,\n  \"observaciones\": \"Debe fallar por DNI invalido\",\n  \"aceptaContacto\": true,\n  \"aceptaTerminos\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/cotizaciones",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "cotizaciones"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code es 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Error JSON de validación', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.status).to.eql(400);",
+              "    pm.expect(json).to.have.property('message');",
+              "});",
+              "",
+              "pm.test('Tiempo de respuesta menor a 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Crear contacto válido",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Maria Lopez\",\n  \"correo\": \"maria.lopez@mail.com\",\n  \"telefono\": \"951111222\",\n  \"mensaje\": \"Quisiera información sobre la Pulsar NS200.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/contacto",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacto"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code es 201', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test('Contacto creado con datos esperados', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.id).to.be.a('number');",
+              "    pm.expect(json.nombre).to.eql('Maria Lopez');",
+              "    pm.expect(json.correo).to.eql('maria.lopez@mail.com');",
+              "});",
+              "",
+              "pm.test('Tiempo de respuesta menor a 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Eliminar moto creada (limpieza)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/motos/{{motoId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "motos", "{{motoId}}"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code es 204', function () {",
+              "    pm.response.to.have.status(204);",
+              "});",
+              "",
+              "pm.test('Tiempo de respuesta menor a 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
