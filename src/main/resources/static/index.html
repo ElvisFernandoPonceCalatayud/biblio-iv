@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiblioTech · Sílabo de Pruebas Automatizadas</title>
+  <meta name="description" content="Sílabo interactivo de 16 sesiones sobre pruebas automatizadas: QA/QC, JUnit, Postman, Newman, Selenium, POM, TestNG y proyecto final biblio-iv.">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #111b2e;
+      --card: #152238;
+      --card-hover: #1b2c48;
+      --border: #24364f;
+      --text: #e8eef8;
+      --muted: #9fb0c7;
+      --primary: #38bdf8;
+      --primary-dark: #0ea5e9;
+      --accent: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .28);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(56, 189, 248, .16), transparent 60%),
+        radial-gradient(800px 500px at 90% 0%, rgba(167, 139, 250, .14), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: var(--primary); }
+
+    .salto-contenido {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: #04121f;
+      padding: .6rem 1rem;
+      border-radius: 0 0 8px 0;
+      font-weight: 700;
+      z-index: 100;
+    }
+
+    .salto-contenido:focus { left: 0; }
+
+    .contenedor {
+      width: min(1180px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    /* Cabecera */
+    .cabecera {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 18, 32, .82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cabecera-interna {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .85rem 0;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      font-size: 1.1rem;
+    }
+
+    .marca-icono {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #06101d;
+      font-size: 1.15rem;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, .35);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 600;
+      padding: .45rem .75rem;
+      border-radius: 999px;
+      transition: background .18s ease, color .18s ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      background: rgba(56, 189, 248, .12);
+      color: var(--primary);
+      outline: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.6rem 0 2.4rem;
+    }
+
+    .hero-etiqueta {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin: 0 0 1rem;
+      padding: .35rem .85rem;
+      border: 1px solid rgba(56, 189, 248, .35);
+      border-radius: 999px;
+      color: var(--primary);
+      background: rgba(56, 189, 248, .08);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0 0 .9rem;
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      max-width: 21ch;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitulo {
+      margin: 0 0 1.8rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 62ch;
+    }
+
+    .hero-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .7rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .15s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primario {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #04121f;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, .3);
+    }
+
+    .btn-primario:hover { filter: brightness(1.06); }
+
+    .btn-secundario {
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secundario:hover {
+      border-color: rgba(56, 189, 248, .5);
+      background: rgba(56, 189, 248, .08);
+    }
+
+    .metricas {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .9rem;
+    }
+
+    .metrica {
+      background: rgba(21, 34, 56, .72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: .95rem 1rem;
+    }
+
+    .metrica strong {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+
+    .metrica span {
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    /* Sección de sesiones */
+    .seccion {
+      padding: 1.6rem 0 3rem;
+    }
+
+    .seccion-cabecera {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .seccion-cabecera h2 {
+      margin: 0 0 .2rem;
+      font-size: 1.55rem;
+      letter-spacing: -.025em;
+    }
+
+    .seccion-cabecera p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .herramientas {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: .75rem;
+      align-items: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .buscador {
+      position: relative;
+    }
+
+    .buscador input {
+      width: 100%;
+      padding: .78rem .95rem .78rem 2.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font: inherit;
+      font-size: .92rem;
+      outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .buscador input::placeholder { color: #7487a1; }
+
+    .buscador input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, .15);
+    }
+
+    .buscador svg {
+      position: absolute;
+      left: .8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .filtros {
+      display: flex;
+      gap: .4rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .filtro {
+      padding: .55rem .85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .filtro:hover {
+      color: var(--text);
+      border-color: rgba(56, 189, 248, .45);
+    }
+
+    .filtro.activo {
+      background: rgba(56, 189, 248, .14);
+      border-color: rgba(56, 189, 248, .55);
+      color: var(--primary);
+    }
+
+    /* Grid y tarjetas */
+    .grid-sesiones {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .tarjeta {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      padding: 1.25rem;
+      background: linear-gradient(180deg, rgba(27, 44, 72, .75), rgba(21, 34, 56, .92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+
+    .tarjeta:hover,
+    .tarjeta:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, .55);
+      background: linear-gradient(180deg, rgba(35, 56, 90, .85), rgba(23, 38, 63, .96));
+      box-shadow: 0 16px 36px rgba(0, 0, 0, .36);
+      outline: none;
+    }
+
+    .tarjeta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+
+    .numero {
+      display: inline-grid;
+      place-items: center;
+      min-width: 42px;
+      height: 42px;
+      padding: 0 .55rem;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, .13);
+      border: 1px solid rgba(56, 189, 248, .3);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: .95rem;
+      letter-spacing: -.02em;
+    }
+
+    .etiqueta {
+      padding: .28rem .65rem;
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .etiqueta.fundamentos { color: #7dd3fc; background: rgba(56, 189, 248, .1); border-color: rgba(56, 189, 248, .28); }
+    .etiqueta.api { color: #c4b5fd; background: rgba(167, 139, 250, .12); border-color: rgba(167, 139, 250, .3); }
+    .etiqueta.automatizacion { color: #6ee7b7; background: rgba(52, 211, 153, .1); border-color: rgba(52, 211, 153, .28); }
+    .etiqueta.avanzado { color: #fcd34d; background: rgba(251, 191, 36, .1); border-color: rgba(251, 191, 36, .28); }
+
+    .tarjeta h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      line-height: 1.35;
+      letter-spacing: -.015em;
+    }
+
+    .tarjeta p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .87rem;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .tarjeta-pie {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding-top: .7rem;
+      border-top: 1px solid rgba(36, 54, 79, .9);
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 600;
+    }
+
+    .ver-mas {
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+    }
+
+    .estado-leido {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      color: var(--success);
+    }
+
+    .tarjeta.leida {
+      border-color: rgba(52, 211, 153, .35);
+    }
+
+    .tarjeta.leida .numero {
+      background: rgba(52, 211, 153, .12);
+      border-color: rgba(52, 211, 153, .3);
+      color: var(--success);
+    }
+
+    .sin-resultados {
+      display: none;
+      padding: 2.2rem 1rem;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: rgba(21, 34, 56, .45);
+    }
+
+    .sin-resultados.visible { display: block; }
+
+    /* Recursos */
+    .recursos {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .recursos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .recurso {
+      padding: 1.2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(17, 27, 46, .75);
+    }
+
+    .recurso h3 {
+      margin: 0 0 .4rem;
+      font-size: .98rem;
+    }
+
+    .recurso p {
+      margin: 0 0 .75rem;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .recurso code {
+      display: inline-block;
+      padding: .3rem .55rem;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, .1);
+      color: #bae6fd;
+      font-size: .8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .recurso a {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .84rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .recurso a:hover { text-decoration: underline; }
+
+    /* Pie */
+    .pie {
+      border-top: 1px solid var(--border);
+      padding: 1.4rem 0 2rem;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .pie-interno {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .6rem;
+    }
+
+    /* Modal */
+    .modal-fondo {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(3, 7, 14, .72);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-fondo.abierto { display: flex; }
+
+    .modal {
+      width: min(620px, 100%);
+      max-height: min(86vh, 760px);
+      overflow: auto;
+      background: #12203a;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+      padding: 1.5rem;
+    }
+
+    .modal-cabecera {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-cabecera h3 {
+      margin: .35rem 0 0;
+      font-size: 1.35rem;
+      letter-spacing: -.02em;
+    }
+
+    .cerrar {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .03);
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .cerrar:hover {
+      color: var(--text);
+      border-color: rgba(56, 189, 248, .5);
+    }
+
+    .modal p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .modal h4 {
+      margin: 1.1rem 0 .5rem;
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--primary);
+    }
+
+    .modal ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--text);
+      font-size: .91rem;
+    }
+
+    .modal li { margin-bottom: .4rem; }
+
+    .modal-acciones {
+      display: flex;
+      gap: .65rem;
+      flex-wrap: wrap;
+      margin-top: 1.4rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .grid-sesiones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .recursos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .cabecera-interna { align-items: flex-start; }
+      .nav { display: none; }
+      .hero { padding-top: 2.4rem; }
+      .metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .herramientas { grid-template-columns: 1fr; }
+      .filtros { justify-content: flex-start; }
+      .grid-sesiones,
+      .recursos-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="salto-contenido" href="#sesiones">Saltar al sílabo de sesiones</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interna">
+      <a class="marca" href="#inicio">
+        <span class="marca-icono" aria-hidden="true">📚</span>
+        BiblioTech
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#sesiones">16 sesiones</a>
+        <a href="#recursos">Recursos</a>
+        <a href="/libros" target="_blank" rel="noopener">API libros</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="contenedor">
+        <p class="hero-etiqueta">Sílabo interactivo · Testing &amp; QA</p>
+        <h1>Pruebas Automatizadas <span>de Software</span></h1>
+        <p class="hero-subtitulo">
+          Recorre las 16 sesiones del curso, desde los fundamentos de QA/QC hasta la construcción
+          del proyecto final <strong>biblio-iv</strong> con automatización web, API y base de datos.
+        </p>
+        <div class="hero-acciones">
+          <a class="btn btn-primario" href="#sesiones">Explorar las 16 sesiones</a>
+          <a class="btn btn-secundario" href="#recursos">Ver recursos y comandos</a>
+        </div>
+        <div class="metricas" aria-label="Resumen del curso">
+          <div class="metrica"><strong>16</strong><span>Sesiones organizadas</span></div>
+          <div class="metrica"><strong>4</strong><span>Bloques de aprendizaje</span></div>
+          <div class="metrica"><strong>100%</strong><span>Contenido práctico</span></div>
+          <div class="metrica"><strong id="metrica-leidas">0/16</strong><span>Sesiones revisadas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="sesiones" aria-labelledby="titulo-sesiones">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <div>
+            <h2 id="titulo-sesiones">Ruta de aprendizaje</h2>
+            <p>Haz clic en cualquier tarjeta para ver el detalle y los temas clave de la sesión.</p>
+          </div>
+          <button class="btn btn-secundario" id="btn-reiniciar" type="button">Reiniciar progreso</button>
+        </div>
+
+        <div class="herramientas">
+          <label class="buscador">
+            <span class="salto-contenido">Buscar sesión</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="buscar" type="search" placeholder="Buscar por tema, herramienta o número…" autocomplete="off">
+          </label>
+          <div class="filtros" role="group" aria-label="Filtrar sesiones por bloque">
+            <button class="filtro activo" type="button" data-filtro="todos">Todas</button>
+            <button class="filtro" type="button" data-filtro="fundamentos">Fundamentos</button>
+            <button class="filtro" type="button" data-filtro="api">API</button>
+            <button class="filtro" type="button" data-filtro="automatizacion">Automatización</button>
+            <button class="filtro" type="button" data-filtro="avanzado">Avanzado</button>
+          </div>
+        </div>
+
+        <div class="grid-sesiones" id="grid-sesiones" aria-live="polite"></div>
+        <p class="sin-resultados" id="sin-resultados">No se encontraron sesiones con ese criterio. Prueba con otra búsqueda o filtro.</p>
+      </div>
+    </section>
+
+    <section class="recursos" id="recursos" aria-labelledby="titulo-recursos">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <div>
+            <h2 id="titulo-recursos">Recursos del proyecto</h2>
+            <p>Endpoints, comandos y herramientas que acompañan las sesiones del curso.</p>
+          </div>
+        </div>
+        <div class="recursos-grid">
+          <article class="recurso">
+            <h3>API de libros</h3>
+            <p>Consulta el catálogo registrado en la aplicación Spring Boot.</p>
+            <code>GET /libros</code><br>
+            <code>GET /libros/{id}</code><br><br>
+            <a href="/libros" target="_blank" rel="noopener">Probar endpoint →</a>
+          </article>
+          <article class="recurso">
+            <h3>Evaluación de préstamos</h3>
+            <p>Verifica si un préstamo se autoriza según stock y préstamos activos.</p>
+            <code>GET /api/prestamos/evaluar</code><br>
+            <code>?idEstudiante=1&amp;stock=1&amp;prestamosActivos=0</code><br><br>
+            <a href="/api/prestamos/evaluar?idEstudiante=1&amp;stock=1&amp;prestamosActivos=0" target="_blank" rel="noopener">Probar endpoint →</a>
+          </article>
+          <article class="recurso">
+            <h3>Ejecutar pruebas</h3>
+            <p>Compila y ejecuta la suite de pruebas con Maven Wrapper.</p>
+            <code>mvnw.cmd test</code><br>
+            <code>mvnw.cmd spring-boot:run</code><br><br>
+            <a href="https://github.com/ElvisFernandoPonceCalatayud/biblio-iv" target="_blank" rel="noopener">Repositorio GitHub →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-interno">
+      <span>BiblioTech · biblio-iv · Sílabo de Pruebas Automatizadas</span>
+      <span>16 sesiones · Spring Boot + JUnit + Selenium + Postman</span>
+    </div>
+  </footer>
+
+  <div class="modal-fondo" id="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal" id="modal">
+      <div class="modal-cabecera">
+        <div>
+          <span class="etiqueta" id="modal-etiqueta"></span>
+          <h3 id="modal-titulo"></h3>
+        </div>
+        <button class="cerrar" id="modal-cerrar" type="button" aria-label="Cerrar detalle">✕</button>
+      </div>
+      <p id="modal-descripcion"></p>
+      <h4>Temas clave</h4>
+      <ul id="modal-temas"></ul>
+      <h4>Herramientas / entregable</h4>
+      <p id="modal-herramientas" style="margin-bottom:0"></p>
+      <div class="modal-acciones">
+        <button class="btn btn-primario" id="modal-leida" type="button">Marcar como revisada</button>
+        <button class="btn btn-secundario" id="modal-cerrar-2" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sesiones = [
+      {
+        n: 1,
+        titulo: "Fundamentos de QA/QC",
+        categoria: "fundamentos",
+        etiqueta: "Fundamentos",
+        resumen: "Diferencia entre aseguramiento y control de calidad, principios del testing y vocabulario esencial.",
+        descripcion: "Punto de partida del curso: comprender por qué se prueba, qué se busca con las pruebas y cómo se organiza la calidad dentro de un proyecto de software.",
+        temas: ["QA vs. QC y sus responsabilidades", "Errores, defectos y fallos", "Principios del testing de software", "Niveles y tipos de prueba", "Ciclo de vida y planificación de pruebas"],
+        herramientas: "Documento de plan de pruebas y glosario de conceptos."
+      },
+      {
+        n: 2,
+        titulo: "Camino básico y Caja blanca",
+        categoria: "fundamentos",
+        etiqueta: "Fundamentos",
+        resumen: "Diseño de casos con complejidad ciclomática y caminos independientes sobre el código.",
+        descripcion: "Se estudia el diseño de casos de prueba de caja blanca a partir del flujo de control, calculando la complejidad ciclomática y derivando caminos básicos.",
+        temas: ["Pruebas de caja blanca vs. caja negra", "Grafo de flujo de control", "Complejidad ciclomática de McCabe", "Caminos independientes y casos de prueba", "Cobertura de sentencias y ramas"],
+        herramientas: "Ejercicio práctico de caminos básicos sobre un método Java."
+      },
+      {
+        n: 3,
+        titulo: "JUnit y patrón AAA",
+        categoria: "fundamentos",
+        etiqueta: "Fundamentos",
+        resumen: "Pruebas unitarias en Java con JUnit 5 y estructura Arrange-Act-Assert.",
+        descripcion: "Primer acercamiento a la automatización de pruebas unitarias con JUnit 5, usando aserciones y el patrón Arrange-Act-Assert para pruebas claras y mantenibles.",
+        temas: ["Anotaciones @Test, @BeforeEach y @AfterEach", "Aserciones y mensajes de fallo", "Patrón Arrange-Act-Assert", "Pruebas parametrizadas básicas", "Organización de la suite en Maven"],
+        herramientas: "JUnit 5 + Maven Surefire."
+      },
+      {
+        n: 4,
+        titulo: "Postman y pruebas de API",
+        categoria: "api",
+        etiqueta: "API",
+        resumen: "Envío de peticiones HTTP, validación de respuestas y organización de colecciones.",
+        descripcion: "Se aprende a probar servicios REST de forma manual asistida con Postman: construir peticiones, inspeccionar respuestas y documentar escenarios de prueba.",
+        temas: ["Métodos HTTP y códigos de estado", "Variables y entornos en Postman", "Colecciones y carpetas", "Validación de cuerpo y cabeceras", "Automatización básica de requests"],
+        herramientas: "Postman + API REST de biblio-iv."
+      },
+      {
+        n: 5,
+        titulo: "Newman y ejecución en consola",
+        categoria: "api",
+        etiqueta: "API",
+        resumen: "Ejecución de colecciones Postman desde línea de comandos e integración en pipelines.",
+        descripcion: "Las colecciones de Postman se ejecutan automáticamente con Newman, generando reportes reproducibles y aptos para integración continua.",
+        temas: ["Instalación y comandos de Newman", "Ejecución de colecciones exportadas", "Reportes HTML y JUnit", "Variables de entorno en consola", "Integración en flujos CI"],
+        herramientas: "Newman + colección exportada de Postman."
+      },
+      {
+        n: 6,
+        titulo: "Selenium IDE",
+        categoria: "automatizacion",
+        etiqueta: "Automatización",
+        resumen: "Grabación y reproducción de pruebas web y exportación a scripts reutilizables.",
+        descripcion: "Introducción a la automatización de pruebas funcionales en navegador mediante Selenium IDE, grabando flujos y comprendiendo sus comandos y aserciones.",
+        temas: ["Grabación de flujos de usuario", "Comandos, targets y valores", "Aserciones y verificaciones", "Suites de pruebas en IDE", "Exportación a código"],
+        herramientas: "Extensión Selenium IDE + archivo .side."
+      },
+      {
+        n: 7,
+        titulo: "WebDriver y Cross Browser",
+        categoria: "automatizacion",
+        etiqueta: "Automatización",
+        resumen: "Automatización con Selenium WebDriver y ejecución en distintos navegadores.",
+        descripcion: "Se da el salto a la automatización programada con WebDriver: apertura del navegador, interacción con la página y configuración para pruebas cross browser.",
+        temas: ["Arquitectura de Selenium WebDriver", "WebDriver y drivers por navegador", "Navegación e interacción básica", "Pruebas en Chrome, Firefox y Edge", "Buenas prácticas de configuración"],
+        herramientas: "Selenium WebDriver + JUnit + drivers locales."
+      },
+      {
+        n: 8,
+        titulo: "Localizadores tradicionales",
+        categoria: "automatizacion",
+        etiqueta: "Automatización",
+        resumen: "Estrategias para ubicar elementos con ID, name, class, tag, XPath y CSS.",
+        descripcion: "El éxito de una prueba web depende de localizar bien los elementos. Aquí se comparan los localizadores tradicionales y sus criterios de robustez.",
+        temas: ["By.id, By.name y By.className", "By.tagName y By.linkText", "XPath absoluto y relativo", "Selectores CSS", "Buenas prácticas y localizadores estables"],
+        herramientas: "DevTools del navegador + Selenium WebDriver."
+      },
+      {
+        n: 9,
+        titulo: "Interacciones con el DOM",
+        categoria: "automatizacion",
+        etiqueta: "Automatización",
+        resumen: "Clicks, escritura de texto, selección de opciones y lectura del estado de elementos.",
+        descripcion: "Se practican las operaciones habituales sobre el DOM: enviar texto, hacer clic, limpiar campos, leer atributos y manejar formularios completos.",
+        temas: ["sendKeys, clear y click", "Lectura de texto y atributos", "Estado de elementos: visible, enabled, selected", "Formularios y botones", "Manejo de ventanas y alertas"],
+        herramientas: "Selenium WebDriver + página de práctica."
+      },
+      {
+        n: 10,
+        titulo: "Localizadores relativos y Select",
+        categoria: "automatizacion",
+        etiqueta: "Automatización",
+        resumen: "Localización por proximidad, role y texto, además de manejo de listas desplegables.",
+        descripcion: "Se exploran los localizadores relativos modernos de Selenium 4 y la clase Select para operar con elementos HTML select de forma controlada.",
+        temas: ["above, below, toLeftOf y toRightOf", "near y within", "role, text y altText", "Clase Select y opciones", "Selección por índice, valor y texto visible"],
+        herramientas: "Selenium 4 + HTML con elementos select."
+      },
+      {
+        n: 11,
+        titulo: "Esperas: implícitas, explícitas y fluidas",
+        categoria: "avanzado",
+        etiqueta: "Avanzado",
+        resumen: "Sincronización de pruebas para evitar fallos intermitentes por tiempos de carga.",
+        descripcion: "Las esperas son clave para pruebas estables. Se comparan las esperas implícitas, explícitas y fluidas, y cuándo aplicar cada estrategia.",
+        temas: ["Esperas implícitas", "WebDriverWait y ExpectedConditions", "Esperas fluidas y polling", "Sincronización de elementos dinámicos", "Errores comunes y buenas prácticas"],
+        herramientas: "Selenium WebDriver + escenarios con carga asíncrona."
+      },
+      {
+        n: 12,
+        titulo: "Excepciones en Selenium",
+        categoria: "avanzado",
+        etiqueta: "Avanzado",
+        resumen: "Diagnóstico y tratamiento de excepciones frecuentes durante la automatización.",
+        descripcion: "Se identifican las excepciones más comunes de Selenium, sus causas y la forma de manejarlas para que las pruebas sean resilientes y debuggeables.",
+        temas: ["NoSuchElementException", "TimeoutException y ElementNotInteractableException", "StaleElementReferenceException", "Capturas de pantalla y logs", "Estrategias de recuperación"],
+        herramientas: "Selenium WebDriver + manejo de excepciones y evidencias."
+      },
+      {
+        n: 13,
+        titulo: "Page Object Model (POM)",
+        categoria: "avanzado",
+        etiqueta: "Avanzado",
+        resumen: "Patrón de diseño que separa localizadores, acciones y pruebas para mayor mantenibilidad.",
+        descripcion: "El Page Object Model organiza la automatización en clases que representan páginas, reduciendo duplicación y facilitando el mantenimiento de las pruebas.",
+        temas: ["Estructura de un Page Object", "Separación de localizadores y acciones", "PageFactory y @FindBy", "Reutilización y mantenibilidad", "Buenas prácticas de diseño"],
+        herramientas: "Selenium + JUnit + paquete de Page Objects."
+      },
+      {
+        n: 14,
+        titulo: "TestNG y DataProvider",
+        categoria: "avanzado",
+        etiqueta: "Avanzado",
+        resumen: "Suites, dependencias y pruebas parametrizadas con datos desde distintas fuentes.",
+        descripcion: "TestNG aporta una estructura potente para suites de pruebas. Se aprende a usar anotaciones, grupos, dependencias y DataProvider para ejecuciones con múltiples datos.",
+        temas: ["Anotaciones y ciclo de vida en TestNG", "Suites y testng.xml", "Dependencias y prioridades", "DataProvider y pruebas parametrizadas", "Reportes y ejecución en paralelo"],
+        herramientas: "TestNG + Maven + suite XML."
+      },
+      {
+        n: 15,
+        titulo: "Pruebas con base de datos y H2",
+        categoria: "avanzado",
+        etiqueta: "Avanzado",
+        resumen: "Validación de persistencia y datos usando una base en memoria H2.",
+        descripcion: "Se integran pruebas de persistencia con H2 para verificar repositorios, consultas y consistencia de datos sin depender de una base externa.",
+        temas: ["Configuración de H2 en pruebas", "Repositorios y consultas verificadas", "Datos de prueba y limpieza", "Integración Spring Boot + JPA", "Aislamiento entre pruebas"],
+        herramientas: "H2 + Spring Data JPA + JUnit."
+      },
+      {
+        n: 16,
+        titulo: "Proyecto final biblio-iv",
+        categoria: "avanzado",
+        etiqueta: "Proyecto final",
+        resumen: "Integración de pruebas unitarias, API y E2E sobre la aplicación BiblioTech.",
+        descripcion: "Cierre del curso: se integran todos los conocimientos en la suite de pruebas de biblio-iv, cubriendo servicios, endpoints y flujos completos de navegador.",
+        temas: ["Organización de la suite de pruebas", "Pruebas unitarias y de integración", "Pruebas de API y E2E", "Ejecución con Maven y reportes", "Entrega y documentación del proyecto"],
+        herramientas: "Maven + JUnit + Postman/Newman + Selenium."
+      }
+    ];
+
+    const CLAVE_PROGRESO = "bibliotech-sesiones-revisadas-v1";
+    const grid = document.getElementById("grid-sesiones");
+    const sinResultados = document.getElementById("sin-resultados");
+    const buscarInput = document.getElementById("buscar");
+    const botonesFiltro = Array.from(document.querySelectorAll(".filtro"));
+    const metricaLeidas = document.getElementById("metrica-leidas");
+
+    let filtroActual = "todos";
+    let terminoBusqueda = "";
+    let revisadas = cargarProgreso();
+
+    function cargarProgreso() {
+      try {
+        const valor = JSON.parse(localStorage.getItem(CLAVE_PROGRESO) || "[]");
+        return new Set(Array.isArray(valor) ? valor : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function guardarProgreso() {
+      try {
+        localStorage.setItem(CLAVE_PROGRESO, JSON.stringify(Array.from(revisadas)));
+      } catch (e) { /* almacenamiento no disponible */ }
+    }
+
+    function actualizarMetrica() {
+      metricaLeidas.textContent = revisadas.size + "/16";
+    }
+
+    function escaparHtml(texto) {
+      return String(texto)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function sesionesFiltradas() {
+      const q = terminoBusqueda.trim().toLowerCase();
+      return sesiones.filter(function (s) {
+        const coincideFiltro = filtroActual === "todos" || s.categoria === filtroActual;
+        if (!coincideFiltro) return false;
+        if (!q) return true;
+        const texto = (s.n + " " + s.titulo + " " + s.resumen + " " + s.descripcion + " " + s.herramientas + " " + s.temas.join(" ")).toLowerCase();
+        return texto.includes(q);
+      });
+    }
+
+    function renderizar() {
+      const lista = sesionesFiltradas();
+      grid.innerHTML = "";
+
+      lista.forEach(function (s) {
+        const leida = revisadas.has(s.n);
+        const tarjeta = document.createElement("button");
+        tarjeta.type = "button";
+        tarjeta.className = "tarjeta" + (leida ? " leida" : "");
+        tarjeta.dataset.numero = String(s.n);
+        tarjeta.setAttribute("aria-label", "Sesión " + s.n + ": " + s.titulo + ". Ver detalle");
+        tarjeta.innerHTML =
+          '<div class="tarjeta-top">' +
+            '<span class="numero">' + String(s.n).padStart(2, "0") + '</span>' +
+            '<span class="etiqueta ' + s.categoria + '">' + escaparHtml(s.etiqueta) + '</span>' +
+          '</div>' +
+          '<h3>' + escaparHtml(s.titulo) + '</h3>' +
+          '<p>' + escaparHtml(s.resumen) + '</p>' +
+          '<div class="tarjeta-pie">' +
+            '<span>' + s.temas.length + ' temas clave</span>' +
+            (leida
+              ? '<span class="estado-leido">✓ Revisada</span>'
+              : '<span class="ver-mas">Ver detalle →</span>') +
+          '</div>';
+        tarjeta.addEventListener("click", function () { abrirModal(s.n); });
+        grid.appendChild(tarjeta);
+      });
+
+      sinResultados.classList.toggle("visible", lista.length === 0);
+      actualizarMetrica();
+    }
+
+    let sesionModal = null;
+    const modalFondo = document.getElementById("modal-fondo");
+    const modalTitulo = document.getElementById("modal-titulo");
+    const modalEtiqueta = document.getElementById("modal-etiqueta");
+    const modalDescripcion = document.getElementById("modal-descripcion");
+    const modalTemas = document.getElementById("modal-temas");
+    const modalHerramientas = document.getElementById("modal-herramientas");
+    const modalLeida = document.getElementById("modal-leida");
+
+    function abrirModal(numero) {
+      const s = sesiones.find(function (item) { return item.n === numero; });
+      if (!s) return;
+      sesionModal = s;
+      modalTitulo.textContent = "Sesión " + String(s.n).padStart(2, "0") + " · " + s.titulo;
+      modalEtiqueta.textContent = s.etiqueta;
+      modalEtiqueta.className = "etiqueta " + s.categoria;
+      modalDescripcion.textContent = s.descripcion;
+      modalTemas.innerHTML = s.temas.map(function (t) { return "<li>" + escaparHtml(t) + "</li>"; }).join("");
+      modalHerramientas.textContent = s.herramientas;
+      actualizarBotonLeida();
+      modalFondo.classList.add("abierto");
+      document.getElementById("modal-cerrar").focus();
+      document.body.style.overflow = "hidden";
+    }
+
+    function actualizarBotonLeida() {
+      if (!sesionModal) return;
+      const leida = revisadas.has(sesionModal.n);
+      modalLeida.textContent = leida ? "Quitar marca de revisada" : "Marcar como revisada";
+      modalLeida.classList.toggle("btn-primario", !leida);
+      modalLeida.classList.toggle("btn-secundario", leida);
+    }
+
+    function cerrarModal() {
+      modalFondo.classList.remove("abierto");
+      document.body.style.overflow = "";
+      sesionModal = null;
+    }
+
+    modalLeida.addEventListener("click", function () {
+      if (!sesionModal) return;
+      if (revisadas.has(sesionModal.n)) {
+        revisadas.delete(sesionModal.n);
+      } else {
+        revisadas.add(sesionModal.n);
+      }
+      guardarProgreso();
+      actualizarBotonLeida();
+      renderizar();
+    });
+
+    document.getElementById("modal-cerrar").addEventListener("click", cerrarModal);
+    document.getElementById("modal-cerrar-2").addEventListener("click", cerrarModal);
+    modalFondo.addEventListener("click", function (e) {
+      if (e.target === modalFondo) cerrarModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modalFondo.classList.contains("abierto")) cerrarModal();
+    });
+
+    buscarInput.addEventListener("input", function () {
+      terminoBusqueda = buscarInput.value;
+      renderizar();
+    });
+
+    botonesFiltro.forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        botonesFiltro.forEach(function (b) { b.classList.remove("activo"); });
+        boton.classList.add("activo");
+        filtroActual = boton.dataset.filtro;
+        renderizar();
+      });
+    });
+
+    document.getElementById("btn-reiniciar").addEventListener("click", function () {
+      revisadas = new Set();
+      guardarProgreso();
+      renderizar();
+    });
+
+    renderizar();
+  </script>
+</body>
+</html>
